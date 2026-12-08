@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twelve Tools — Canva-Style Business, Career & AI Tool Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            canvaPurple: '#7D2AE8',
+            canvaPurpleDark: '#5B18B8',
+            canvaTeal: '#00C4CC',
+            canvaInk: '#0E1318',
+            canvaMuted: '#5E6873',
+            canvaSurface: '#F4F5F7',
+          },
+          boxShadow: {
+            studio: '0 10px 30px -10px rgba(14, 19, 24, 0.12), 0 2px 8px -2px rgba(14, 19, 24, 0.06)',
+            card: '0 4px 16px -4px rgba(14, 19, 24, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F4F5F7;
+      color: #0E1318;
+      overflow-x: hidden;
+    }
+    .canva-gradient {
+      background: linear-gradient(135deg, #7D2AE8 0%, #4F46E5 55%, #00C4CC 100%);
+    }
+    .canva-gradient-text {
+      background: linear-gradient(135deg, #7D2AE8 0%, #00A8B5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .canvas-dot-grid {
+      background-color: #EEF0F4;
+      background-image: radial-gradient(#CBD2DC 1.1px, transparent 1.1px);
+      background-size: 18px 18px;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      #print-stage-wrapper {
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-100 selection:text-purple-900">
+  <!-- Toast / Status Banner Container (replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-3 sm:px-0 pointer-events-none no-print"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-30 hidden lg:hidden no-print"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row w-full max-w-full overflow-x-hidden">
+    <!-- LEFT SIDEBAR MENU -->
+    <aside id="main-sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 max-w-[85vw] bg-white border-r border-slate-200/90 flex flex-col justify-between transition-transform duration-200 ease-out -translate-x-full lg:translate-x-0 shrink-0 no-print">
+      <!-- Top Brand & Navigation -->
+      <div class="flex flex-col flex-1 min-h-0">
+        <!-- Brand Header -->
+        <div class="h-16 px-4 border-b border-slate-100 flex items-center justify-between shrink-0">
+          <button onclick="switchView('workspace')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl canva-gradient flex items-center justify-center text-white font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform">
+              12
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-base tracking-tight text-slate-900">Twelve Tools</span>
+                <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-purple-50 text-canvaPurple border border-purple-100">Studio</span>
+              </div>
+              <p class="text-[11px] text-slate-500 leading-none mt-0.5">6,000 Templates • AI Builder</p>
+            </div>
+          </button>
+          <button onclick="toggleMobileSidebar(false)" aria-label="Close menu" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Primary Studio Mode Tabs -->
+        <div class="px-3 pt-3 pb-2 grid grid-cols-3 gap-1.5 shrink-0">
+          <button id="nav-tab-workspace" onclick="switchView('workspace')" class="sidebar-mode-btn py-2 px-2 rounded-xl text-xs font-semibold flex flex-col items-center gap-1 bg-purple-50 text-canvaPurple border border-purple-200/70 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 12a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z"/></svg>
+            <span>Editor</span>
+          </button>
+          <button id="nav-tab-templates" onclick="switchView('templates')" class="sidebar-mode-btn py-2 px-2 rounded-xl text-xs font-semibold flex flex-col items-center gap-1 text-slate-600 hover:bg-slate-100 border border-transparent transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <span>500× Stock</span>
+          </button>
+          <button id="nav-tab-ai" onclick="switchView('ai')" class="sidebar-mode-btn py-2 px-2 rounded-xl text-xs font-semibold flex flex-col items-center gap-1 text-slate-600 hover:bg-slate-100 border border-transparent transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>AI Builder</span>
+          </button>
+        </div>
+
+        <!-- Scrollable 12 Tools Directory -->
+        <div class="flex-1 overflow-y-auto px-3 py-2 space-y-4">
+          <!-- B2B Section -->
+          <div>
+            <div class="px-2 py-1 flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Business & Freelance (B2B)</span>
+              <span class="text-[10px] font-semibold text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded-full">4 Tools</span>
+            </div>
+            <div id="sidebar-b2b-list" class="mt-1 space-y-1"></div>
+          </div>
+
+          <!-- B2C Section -->
+          <div>
+            <div class="px-2 py-1 flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Personal & Career (B2C)</span>
+              <span class="text-[10px] font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded-full">4 Tools</span>
+            </div>
+            <div id="sidebar-b2c-list" class="mt-1 space-y-1"></div>
+          </div>
+
+          <!-- Growth & AI Tools Section -->
+          <div>
+            <div class="px-2 py-1 flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Growth & AI Studio</span>
+              <span class="text-[10px] font-semibold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded-full">4 Tools</span>
+            </div>
+            <div id="sidebar-growth-list" class="mt-1 space-y-1"></div>
+          </div>
+
+          <!-- Custom AI Built Tools Section (Dynamically populated) -->
+          <div id="custom-tools-sidebar-section" class="hidden">
+            <div class="px-2 py-1 flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-canvaPurple">Custom AI Tools</span>
+              <span id="custom-tools-count-badge" class="text-[10px] font-bold text-white canva-gradient px-1.5 py-0.5 rounded-full">0</span>
+            </div>
+            <div id="sidebar-custom-list" class="mt-1 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer Quick Actions -->
+      <div class="p-3 border-t border-slate-100 bg-slate-50/70 shrink-0 space-y-2">
+        <button onclick="openAIChatDrawer('Create a custom tool for my business')" class="w-full py-2.5 px-3 rounded-xl canva-gradient text-white text-xs font-bold shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>AI Chat: Build Custom Tool</span>
+        </button>
+        <div class="flex items-center justify-between text-[11px] text-slate-500 px-1">
+          <span id="storage-status-label">LocalStorage Active</span>
+          <button onclick="resetDemoData()" class="text-slate-500 hover:text-rose-600 font-medium underline underline-offset-2">Reset Defaults</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+      <!-- TOP STUDIO HEADER BAR -->
+      <header class="h-16 bg-white/95 backdrop-blur-xs border-b border-slate-200/80 px-3 sm:px-6 flex items-center justify-between gap-2 sticky top-0 z-20 no-print">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleMobileSidebar(true)" aria-label="Open menu" class="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 border border-slate-200/80 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div id="active-tool-icon-badge" class="w-9 h-9 rounded-xl canva-gradient text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
+            01
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 id="active-tool-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Instant WhatsApp Invoice & Memo Maker</h1>
+              <span id="active-tool-category-pill" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-canvaPurple border border-purple-100 shrink-0">B2B • Commerce</span>
+            </div>
+            <p id="active-tool-subtitle" class="text-[11px] text-slate-500 truncate hidden sm:block">F-commerce receipt & memo generator with delivery charges and instant WhatsApp share</p>
+          </div>
+        </div>
+
+        <!-- Top Right Studio Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button onclick="switchView('templates')" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-800 transition flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-canvaPurple" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span class="hidden md:inline">500 Templates</span>
+            <span class="md:hidden">500</span>
+          </button>
+
+          <button onclick="exportCurrentDesignPNG()" class="px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition flex items-center gap-1.5 shadow-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span class="hidden sm:inline">Export PNG</span>
+          </button>
+
+          <button onclick="openAIChatDrawer()" class="px-3 py-2 rounded-xl text-xs font-bold canva-gradient hover:opacity-95 text-white transition flex items-center gap-1.5 shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            <span>AI Chat</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: CANVA-STYLE EDITOR WORKSPACE (Upload & Edit + Live Canvas) -->
+      <main id="view-workspace" class="flex-1 flex flex-col xl:flex-row min-h-0">
+        <!-- LEFT/TOP STUDIO PANEL: UPLOAD & EDIT CONTROLS + QUICK TEMPLATES -->
+        <section class="w-full xl:w-[430px] 2xl:w-[460px] bg-white border-b xl:border-b-0 xl:border-r border-slate-200/90 flex flex-col shrink-0 no-print">
+          <!-- Sub-tabs inside Studio Control Panel -->
+          <div class="grid grid-cols-3 border-b border-slate-100 p-2 gap-1 bg-slate-50/60 shrink-0">
+            <button id="panel-tab-edit" onclick="switchStudioPanelTab('edit')" class="studio-panel-btn py-2 px-2 rounded-lg text-xs font-bold bg-white text-canvaPurple shadow-2xs border border-slate-200/80 transition">
+              Edit & Fields
+            </button>
+            <button id="panel-tab-upload" onclick="switchStudioPanelTab('upload')" class="studio-panel-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Upload & Style
+            </button>
+            <button id="panel-tab-templates" onclick="switchStudioPanelTab('templates')" class="studio-panel-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Templates (500)
+            </button>
+          </div>
+
+          <!-- Scrollable Studio Panel Body -->
+          <div class="flex-1 overflow-y-auto p-4 space-y-4 max-h-[68vh] xl:max-h-[calc(100vh-8rem)]">
+            <!-- TAB A: DYNAMIC TOOL EDITOR FIELDS -->
+            <div id="studio-tab-content-edit" class="space-y-4">
+              <div class="flex items-center justify-between bg-purple-50/70 border border-purple-100 rounded-xl px-3 py-2">
+                <div>
+                  <p class="text-[11px] font-bold text-canvaPurple uppercase tracking-wide">Active Template</p>
+                  <p id="current-template-name-label" class="text-xs font-semibold text-slate-800 truncate max-w-[220px]">Template #1 • Classic Boutique Receipt</p>
+                </div>
+                <button onclick="randomizeToolSampleData()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-purple-50 text-canvaPurple border border-purple-200 text-[11px] font-bold transition">
+                  Fill Sample
+                </button>
+              </div>
+
+              <!-- Dynamic Form Container populated per Tool -->
+              <div id="tool-dynamic-form" class="space-y-3"></div>
+            </div>
+
+            <!-- TAB B: UPLOAD & STYLE STUDIO -->
+            <div id="studio-tab-content-upload" class="space-y-4 hidden">
+              <!-- Image / Logo / Document Uploader -->
+              <div class="border-2 border-dashed border-purple-200 hover:border-canvaPurple rounded-2xl p-4 bg-purple-50/30 transition text-center">
+                <input id="studio-file-input" type="file" accept="image/*,.json,.csv,.txt" onchange="handleStudioFileUpload(event)" class="hidden" />
+                <div class="w-10 h-10 rounded-xl canva-gradient text-white mx-auto flex items-center justify-center mb-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                </div>
+                <p class="text-xs font-bold text-slate-800">Upload Logo, Photo, Document or JSON Data</p>
+                <p class="text-[11px] text-slate-500 mt-0.5">PNG, JPG, WEBP up to 4MB or JSON/CSV preset</p>
+                <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+                  <button onclick="document.getElementById('studio-file-input').click()" class="px-3 py-1.5 rounded-lg canva-gradient text-white text-xs font-bold shadow-xs">
+                    Choose File
+                  </button>
+                  <button onclick="clearUploadedAsset()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold">
+                    Clear Asset
+                  </button>
+                </div>
+              </div>
+
+              <!-- Uploaded Asset Preview Card -->
+              <div id="uploaded-asset-preview-box" class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center gap-3">
+                <img id="uploaded-asset-img" src="https://placehold.co/96x96/7D2AE8/FFFFFF?text=12+Logo" alt="Uploaded asset" onerror="this.src='https://placehold.co/96x96/7D2AE8/FFFFFF?text=Asset'" class="w-14 h-14 rounded-xl object-cover border border-slate-200 bg-white shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <p id="uploaded-asset-title" class="text-xs font-bold text-slate-800 truncate">Brand Mark / Photo Slot</p>
+                  <p class="text-[11px] text-slate-500">Appears on canvas badge/photo when enabled</p>
+                  <label class="inline-flex items-center gap-1.5 mt-1.5 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                    <input id="show-uploaded-asset-toggle" type="checkbox" checked onchange="renderCanvasPreview()" class="rounded text-canvaPurple focus:ring-canvaPurple" />
+                    <span>Show uploaded image on canvas</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Theme & Color Palette Presets -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-2">Canva Theme & Accent Palette</label>
+                <div class="grid grid-cols-4 gap-2" id="theme-palette-grid"></div>
+              </div>
+
+              <!-- Canvas Card Style & Font Scale -->
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Corner Radius</label>
+                  <select id="style-radius-select" onchange="updateCanvasStyle('radius', this.value)" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-800">
+                    <option value="12px">Crisp (12px)</option>
+                    <option value="20px" selected>Studio (20px)</option>
+                    <option value="28px">Soft Pill (28px)</option>
+                    <option value="4px">Sharp Print (4px)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Text Density</label>
+                  <select id="style-density-select" onchange="updateCanvasStyle('density', this.value)" class="w-full rounded-xl border border-slate-200 bg-white px-2.5 py-2 text-xs font-medium text-slate-800">
+                    <option value="compact">Compact</option>
+                    <option value="normal" selected>Balanced</option>
+                    <option value="spacious">Spacious</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- JSON Export / Import for power users -->
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                <button onclick="downloadCurrentStateJSON()" class="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                  Save Project JSON
+                </button>
+                <button onclick="window.print()" class="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700">
+                  Print / Save PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB C: COMPACT 500-TEMPLATE STOCK PICKER INSIDE EDITOR -->
+            <div id="studio-tab-content-templates" class="space-y-3 hidden">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-800">500 Templates for This Tool</span>
+                <button onclick="switchView('templates')" class="text-[11px] font-bold text-canvaPurple hover:underline">Full Gallery →</button>
+              </div>
+              <input id="mini-template-search" type="text" oninput="renderMiniTemplateList()" placeholder="Search 500 templates (e.g. Eid, VIP, Gold, #42)..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-canvaPurple" />
+              <div id="mini-template-list" class="grid grid-cols-2 gap-2.5"></div>
+              <div class="flex items-center justify-between pt-1">
+                <button id="mini-tpl-prev" onclick="changeMiniTemplatePage(-1)" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Prev</button>
+                <span id="mini-tpl-page-info" class="text-[11px] font-semibold text-slate-500">Page 1 / 50</span>
+                <button id="mini-tpl-next" onclick="changeMiniTemplatePage(1)" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Next</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT/MAIN STAGE: LIVE DESIGN & OUTPUT CANVAS -->
+        <section id="print-stage-wrapper" class="flex-1 canvas-dot-grid p-3 sm:p-6 lg:p-8 flex flex-col items-center justify-start overflow-y-auto min-w-0">
+          <!-- Floating Canvas Toolbar -->
+          <div class="w-full max-w-2xl mb-4 flex flex-wrap items-center justify-between gap-2 bg-white/95 backdrop-blur-xs px-3.5 py-2 rounded-2xl border border-slate-200/80 shadow-2xs no-print">
+            <div class="flex items-center gap-2 text-xs">
+              <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span class="font-bold text-slate-800">Live Studio Canvas</span>
+              <span id="canvas-badge-meta" class="text-slate-400 hidden sm:inline">• Auto-saved</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="copyShareableTextOutput()" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold transition flex items-center gap-1">
+                <span>Copy WhatsApp / Text</span>
+              </button>
+              <button onclick="openAIChatDrawer('Refine and improve my current design copy and layout')" class="px-2.5 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-canvaPurple text-xs font-bold transition">
+                AI Polish
+              </button>
+            </div>
+          </div>
+
+          <!-- Renderable Canvas Card -->
+          <div id="live-design-canvas" class="w-full max-w-2xl bg-white rounded-3xl shadow-studio border border-slate-200/80 overflow-hidden transition-all duration-200"></div>
+
+          <!-- Shareable / Copyable Output Box Below Canvas -->
+          <div class="w-full max-w-2xl mt-4 bg-white rounded-2xl border border-slate-200/80 p-4 shadow-card no-print">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="formatted-output-box" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-canvaTeal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Ready-to-Send Message / Structured Output</span>
+              </label>
+              <button onclick="copyShareableTextOutput()" class="px-3 py-1 rounded-lg canva-gradient text-white text-xs font-bold hover:opacity-95 transition">
+                Copy Text
+              </button>
+            </div>
+            <textarea id="formatted-output-box" rows="4" readonly class="w-full rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700 font-mono focus:outline-none"></textarea>
+          </div>
+        </section>
+      </main>
+
+      <!-- VIEW 2: 6,000 TEMPLATE STOCK BROWSER (500 PER TOOL) -->
+      <main id="view-templates" class="flex-1 p-4 sm:p-6 lg:p-8 bg-slate-50/80 hidden overflow-y-auto">
+        <div class="max-w-7xl mx-auto space-y-6">
+          <!-- Stock Header Banner -->
+          <div class="rounded-3xl canva-gradient p-6 sm:p-8 text-white shadow-studio flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-wider bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full mb-2">
+                Template Stock Library • 6,000 Total Designs
+              </span>
+              <h2 id="stock-gallery-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight">500 Templates for Instant WhatsApp Invoice & Memo Maker</h2>
+              <p class="text-sm text-white/90 mt-1 max-w-2xl">
+                Every single tool in Twelve Tools comes with 500 curated, filterable templates. Click any template to load it directly into the live studio canvas.
+              </p>
+            </div>
+            <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-4 border border-white/20 shrink-0">
+              <div class="text-xs text-white/80 font-medium">Current Tool Stock</div>
+              <div class="text-3xl font-extrabold mt-0.5">500 <span class="text-sm font-semibold">Templates</span></div>
+              <div id="stock-filtered-count" class="text-xs text-white/85 mt-1">Showing 500 matching templates</div>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <div class="flex-1 flex flex-col sm:flex-row gap-2.5">
+              <div class="relative flex-1">
+                <input id="stock-search-input" type="text" oninput="applyStockFilters()" placeholder="Search templates by name, mood, or #number (1–500)..." class="w-full rounded-xl border border-slate-200 pl-9 pr-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-canvaPurple" />
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              </div>
+              <select id="stock-tool-select" onchange="selectTool(this.value, 'templates')" class="rounded-xl border border-slate-200 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white">
+              </select>
+              <select id="stock-tag-select" onchange="applyStockFilters()" class="rounded-xl border border-slate-200 px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 bg-white">
+                <option value="all">All Styles & Tags</option>
+                <option value="Festive / Eid">Festive / Eid</option>
+                <option value="Minimalist">Minimalist</option>
+                <option value="Bold Promo">Bold Promo</option>
+                <option value="Corporate / Formal">Corporate / Formal</option>
+                <option value="Modern Gradient">Modern Gradient</option>
+              </select>
+            </div>
+            <button onclick="switchView('workspace')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shrink-0">
+              Back to Canvas
+            </button>
+          </div>
+
+          <!-- Template Cards Grid -->
+          <div id="stock-templates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+          <!-- Pagination Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p id="stock-pagination-summary" class="text-xs font-semibold text-slate-600">Page 1 of 25</p>
+            <div class="flex items-center gap-2">
+              <button id="stock-prev-btn" onclick="changeStockPage(-1)" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 disabled:opacity-40">
+                ← Previous
+              </button>
+              <button id="stock-next-btn" onclick="changeStockPage(1)" class="px-4 py-2 rounded-xl canva-gradient text-white text-xs font-bold hover:opacity-95 disabled:opacity-40">
+                Next Page →
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 3: DEDICATED AI CHAT & CUSTOM TOOL BUILDER STUDIO -->
+      <main id="view-ai" class="flex-1 p-4 sm:p-6 lg:p-8 bg-slate-50/80 hidden overflow-y-auto">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Column: AI Tool Builder Prompt Presets & Custom Tools List -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-card">
+              <span class="inline-block text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-50 text-canvaPurple mb-2">AI Chat to Build Tools</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Build Custom Tools with AI Chat</h2>
+              <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                Describe any business calculator, slip maker, checklist, or form tool. The AI Chat builds an interactive tool and adds it to your sidebar menu.
+              </p>
+
+              <div class="mt-4 space-y-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">One-Click Tool Blueprints</p>
+                <button onclick="buildCustomToolFromPrompt('Create a Tailoring & Measurement Order Slip tool with customer name, phone, chest, waist, length, advance paid, and delivery date')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-canvaPurple hover:bg-purple-50/30 transition">
+                  <div class="text-xs font-bold text-slate-800">Tailoring & Measurement Slip Maker</div>
+                  <div class="text-[11px] text-slate-500">Chest, waist, length, advance & delivery slip</div>
+                </button>
+                <button onclick="buildCustomToolFromPrompt('Create a Coaching Batch & Fee Receipt tool with student name, batch timing, course fee, paid amount, and due balance')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-canvaPurple hover:bg-purple-50/30 transition">
+                  <div class="text-xs font-bold text-slate-800">Coaching Batch & Fee Receipt Tool</div>
+                  <div class="text-[11px] text-slate-500">Student batch, monthly fee, paid & due receipt</div>
+                </button>
+                <button onclick="buildCustomToolFromPrompt('Create a Restaurant Table Order & Kitchen KOT Generator with table number, waiter name, dish list, and total bill')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-canvaPurple hover:bg-purple-50/30 transition">
+                  <div class="text-xs font-bold text-slate-800">Restaurant Table & KOT Generator</div>
+                  <div class="text-[11px] text-slate-500">Table order ticket with items & total</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Created Custom Tools List -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-card">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-sm font-bold text-slate-900">Your AI-Built Tools</h3>
+                <span id="ai-studio-custom-count" class="text-xs font-bold text-canvaPurple">0 tools</span>
+              </div>
+              <div id="ai-custom-tools-cards" class="space-y-2.5">
+                <p class="text-xs text-slate-400 italic">No custom tools built yet. Send a prompt in AI Chat to create one!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive AI Chat Console -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-card flex flex-col h-[580px] sm:h-[640px]">
+            <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl canva-gradient text-white flex items-center justify-center font-bold text-sm">AI</div>
+                <div>
+                  <h3 class="text-sm font-bold text-slate-900">Twelve Tools AI Assistant</h3>
+                  <p class="text-[11px] text-emerald-600 font-medium">Ready to fill forms, apply templates & build tools</p>
+                </div>
+              </div>
+              <button onclick="switchView('workspace')" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">
+                Open Editor
+              </button>
+            </div>
+
+            <div id="ai-full-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/50"></div>
+
+            <form onsubmit="handleChatFormSubmit(event, 'full')" class="p-3 border-t border-slate-100 bg-white rounded-b-3xl flex items-center gap-2">
+              <input id="ai-full-chat-input" type="text" required placeholder="Ask AI to fill fields, pick a template, or build a custom tool..." class="flex-1 rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-canvaPurple" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl canva-gradient text-white text-xs sm:text-sm font-bold hover:opacity-95 transition shrink-0">
+                Send
+              </button>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER AI CHAT DRAWER (Available from any view) -->
+  <div id="ai-chat-drawer" class="fixed inset-y-0 right-0 z-50 w-full sm:w-[410px] bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col no-print">
+    <div class="h-16 px-4 border-b border-slate-100 flex items-center justify-between canva-gradient text-white shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center font-extrabold text-xs">AI</span>
+        <div>
+          <h3 class="text-sm font-bold leading-tight">Twelve Tools AI Assistant</h3>
+          <p class="text-[10px] text-white/85">Auto-fill • Templates • Custom Tool Builder</p>
+        </div>
+      </div>
+      <button onclick="closeAIChatDrawer()" aria-label="Close AI Chat" class="p-1.5 rounded-lg hover:bg-white/15 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Quick Action Chips -->
+    <div class="p-2.5 bg-purple-50/60 border-b border-purple-100 flex flex-wrap gap-1.5 shrink-0">
+      <button onclick="sendQuickAICommand('Auto-fill realistic sample data for the current tool')" class="px-2.5 py-1 rounded-full bg-white border border-purple-200 text-[11px] font-semibold text-canvaPurple hover:bg-purple-50">
+        ✨ Auto-Fill Sample
+      </button>
+      <button onclick="sendQuickAICommand('Pick a festive template from the 500 stock templates')" class="px-2.5 py-1 rounded-full bg-white border border-purple-200 text-[11px] font-semibold text-canvaPurple hover:bg-purple-50">
+        🎨 Pick Template
+      </button>
+      <button onclick="buildCustomToolFromPrompt('Create a Pharmacy Medicine Refill & Reminder Slip with patient name, phone, medicine name, dose days, and total bill')" class="px-2.5 py-1 rounded-full canva-gradient text-white text-[11px] font-bold">
+        🛠️ Build Custom Tool
+      </button>
+    </div>
+
+    <!-- Messages Area -->
+    <div id="ai-drawer-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/50"></div>
+
+    <!-- Input Box -->
+    <form onsubmit="handleChatFormSubmit(event, 'drawer')" class="p-3 border-t border-slate-100 bg-white flex items-center gap-2 shrink-0">
+      <input id="ai-drawer-input" type="text" required placeholder="Type a prompt or 'Build a tool for...'" class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-canvaPurple" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl canva-gradient text-white text-xs font-bold hover:opacity-95 transition">
+        Send
+      </button>
+    </form>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * TWELVE TOOLS — COMPLETE CLIENT-SIDE STUDIO STATE & ENGINE
+     * ============================================================================
+     * Includes:
+     * 1. 12 Built-in Tools across B2B, B2C, and Growth/AI
+     * 2. 500 Templates per Tool (6,000 total) generated deterministically with
+     *    unique titles, tags, accents, and layouts, filterable & searchable
+     * 3. Upload & Edit Studio (file/image/JSON upload, palettes, radius, density)
+     * 4. Interactive AI Chat that fills tool data, switches templates, and builds
+     *    persisted Custom Tools dynamically
+     */
+
+    const STORAGE_KEY = 'twelve_tools_studio_v1';
+
+    const PALETTES = [
+      { id: 'canva', name: 'Canva Violet-Teal', primary: '#7D2AE8', secondary: '#00C4CC', soft: '#F5F0FF' },
+      { id: 'emerald', name: 'Dhaka Emerald', primary: '#059669', secondary: '#10B981', soft: '#ECFDF5' },
+      { id: 'crimson', name: 'Festive Crimson', primary: '#E11D48', secondary: '#F97316', soft: '#FFF1F2' },
+      { id: 'royal', name: 'Royal Navy', primary: '#1D4ED8', secondary: '#38BDF8', soft: '#EFF6FF' },
+      { id: 'amber', name: 'Warm Gold', primary: '#D97706', secondary: '#F59E0B', soft: '#FFFBEB' },
+      { id: 'slate', name: 'Executive Slate', primary: '#1E293B', secondary: '#64748B', soft: '#F8FAFC' },
+      { id: 'berry', name: 'Magenta Pop', primary: '#C026D3', secondary: '#EC4899', soft: '#FDF4FF' },
+      { id: 'teal', name: 'Ocean Teal', primary: '#0D9488', secondary: '#2DD4BF', soft: '#F0FDFA' }
+    ];
+
+    const TEMPLATE_TAGS = ['Festive / Eid', 'Minimalist', 'Bold Promo', 'Corporate / Formal', 'Modern Gradient'];
+
+    // 12 Core Tools Definition
+    const BUILT_IN_TOOLS = [
+      {
+        id: 'whatsapp-invoice',
+        code: '01',
+        group: 'b2b',
+        categoryLabel: 'B2B • F-Commerce',
+        name: 'Instant WhatsApp Invoice & Memo Maker',
+        shortName: 'WhatsApp Invoice & Memo',
+        subtitle: 'F-commerce customer info, items, delivery charge & instant WhatsApp shareable receipt',
+        defaultData: {
+          shopName: 'Noora Boutique & F-Shop',
+          phone: '+880 1711-234567',
+          invoiceNo: 'INV-2026-108',
+          customerName: 'Tanvir Ahmed',
+          customerPhone: '+880 1819-887766',
+          customerAddress: 'House 14, Road 6, Dhanmondi, Dhaka',
+          itemsText: 'Premium Cotton Panjabi x 1 = 1850\nSilk Dupatta x 1 = 650',
+          deliveryCharge: '120',
+          discount: '100',
+          paymentNote: 'bKash / Cash on Delivery'
+        }
+      },
+      {
+        id: 'baki-ledger',
+        code: '02',
+        group: 'b2b',
+        categoryLabel: 'B2B • Shop Ledger',
+        name: 'Simple "Baki" (Due) & Cashflow Tracker',
+        shortName: '"Baki" & Cashflow Tracker',
+        subtitle: 'Daily sales, expenses & customer dues with one-click polite SMS/WhatsApp reminders',
+        defaultData: {
+          shopName: 'Bismillah General Store',
+          customerName: 'Rashedul Islam',
+          customerPhone: '+880 1912-554433',
+          todaySales: '14800',
+          todayExpense: '3200',
+          previousBaki: '2450',
+          addedBaki: '850',
+          paidToday: '500',
+          reminderTone: 'Polite & Friendly'
+        }
+      },
+      {
+        id: 'social-poster',
+        code: '03',
+        group: 'b2b',
+        categoryLabel: 'B2B • Marketing',
+        name: 'Social Media Poster & Offer Maker',
+        shortName: 'Poster & Offer Maker',
+        subtitle: 'Eid Sale, Discount & Admission Going On banners for local shops & coaching centers',
+        defaultData: {
+          brandName: 'Apex Coaching & Skill Hub',
+          headline: 'ADMISSION GOING ON!',
+          subheadline: 'Special Eid & New Batch Scholarship — Up to 40% Off',
+          offerBadge: '40% DISCOUNT',
+          ctaText: 'Call / WhatsApp: 01700-998877',
+          footerNote: 'Limited Seats • Morning & Evening Batches Available'
+        }
+      },
+      {
+        id: 'biodata-cv',
+        code: '04',
+        group: 'b2c',
+        categoryLabel: 'B2C • Career & Marriage',
+        name: 'Local-Standard Biodata & CV Maker',
+        shortName: 'Biodata & CV Maker',
+        subtitle: 'Bangladeshi CV & Marriage Biodata with Father/Mother names, NID, GPA & address',
+        defaultData: {
+          mode: 'Job CV (Bangladeshi Standard)',
+          fullName: 'Farhana Yasmin',
+          fatherName: 'Md. Shahidul Islam',
+          motherName: 'Salma Begum',
+          nidOrBirth: 'NID: 19982619402000112',
+          phoneEmail: '01755-667788 • farhana.bd@example.com',
+          presentAddress: 'Mirpur-10, Dhaka-1216',
+          permanentAddress: 'Station Road, Magura Sadar, Magura',
+          educationSummary: 'BBA (Finance) — CGPA 3.72/4.00 | HSC — GPA 5.00 | SSC — GPA 5.00',
+          skillsOrTraits: 'MS Excel, Accounting, Client Relations, Bilingual (Bangla & English)'
+        }
+      },
+      {
+        id: 'photo-doc-resizer',
+        code: '05',
+        group: 'b2c',
+        categoryLabel: 'B2C • Gov & Exam Docs',
+        name: 'Passport Photo & NID/Document Resizer',
+        shortName: 'Photo & Doc Resizer',
+        subtitle: 'Exact pixel & KB specs for BCS, Bank jobs & NID with formal suit/blazer overlay toggle',
+        defaultData: {
+          applicantName: 'Mahmudul Hasan',
+          examPreset: 'BCS / PSC Photo (300x300 px, Max 100 KB)',
+          bgStyle: 'Clean Studio Blue',
+          suitOverlay: 'Formal Blazer + Tie Overlay (ON)',
+          signatureText: 'Mahmudul Hasan',
+          docNotes: 'White/light background verified • Ready for online portal upload'
+        }
+      },
+      {
+        id: 'qr-vcard',
+        code: '06',
+        group: 'b2c',
+        categoryLabel: 'B2C • Smart QR & vCard',
+        name: 'QR Code Menu & vCard Generator',
+        shortName: 'QR Menu & vCard',
+        subtitle: 'Restaurant digital menu or instant phone-saving vCard business card with QR code',
+        defaultData: {
+          cardType: 'Digital vCard + Menu QR',
+          displayName: 'Aranya Kitchen & Cafe',
+          roleOrTagline: 'Artisan Coffee • Kacchi • Digital Menu',
+          phone: '+8801711009988',
+          email: 'hello@aranyakitchen.com',
+          linkUrl: 'https://twelvetools.app/menu/aranya',
+          featuredList: '1. Smoked Chicken Platter — 390 BDT\n2. Cold Brew Latte — 220 BDT\n3. Mango Cheesecake — 260 BDT'
+        }
+      },
+      {
+        id: 'delivery-slip',
+        code: '07',
+        group: 'b2b',
+        categoryLabel: 'B2B • Logistics & COD',
+        name: 'Delivery & COD Slip Generator',
+        shortName: 'Delivery & COD Slip',
+        subtitle: 'Parcel tracking ID, COD collection amount, hub & recipient details for courier dispatch',
+        defaultData: {
+          trackingId: 'TT-COD-884920',
+          senderShop: 'Urban Closet BD',
+          recipientName: 'Nusrat Jahan',
+          recipientPhone: '+880 1611-443322',
+          destinationHub: 'Chattogram Agrabad Hub',
+          codAmount: '2150',
+          parcelWeight: '0.8 kg',
+          courierNote: 'Handle with care • Call before delivery'
+        }
+      },
+      {
+        id: 'profit-calculator',
+        code: '08',
+        group: 'b2b',
+        categoryLabel: 'B2B • Finance & Margins',
+        name: 'Expense & Profit Margin Calculator',
+        shortName: 'Profit Margin Calculator',
+        subtitle: 'Calculate net profit, ROI & margin after product cost, ads, packaging & delivery',
+        defaultData: {
+          productName: 'Wireless Earbuds Pro',
+          sellingPrice: '1650',
+          unitCost: '920',
+          adSpendPerOrder: '140',
+          packagingCost: '45',
+          unitsSold: '35'
+        }
+      },
+      {
+        id: 'event-certificate',
+        code: '09',
+        group: 'b2c',
+        categoryLabel: 'B2C • Events & Awards',
+        name: 'Event Flyer & Certificate Maker',
+        shortName: 'Flyer & Certificate Maker',
+        subtitle: 'Create seminar flyers, workshop announcements & achievement certificates in seconds',
+        defaultData: {
+          docMode: 'Certificate of Achievement',
+          recipientOrEvent: 'Sadia Afrin — Digital Marketing Bootcamp',
+          organizer: 'Twelve Tools Academy',
+          dateLabel: 'December 8, 2026',
+          description: 'Awarded for completing 40 hours of practical hands-on campaign & growth training.',
+          signatory: 'Tariqul Aziz, Lead Mentor'
+        }
+      },
+      {
+        id: 'link-in-bio',
+        code: '10',
+        group: 'growth',
+        categoryLabel: 'Growth • Creator Page',
+        name: 'Link-in-Bio & Offer Page Builder',
+        shortName: 'Link-in-Bio Page',
+        subtitle: 'Mobile-ready bio card with promo links, WhatsApp ordering & catalog highlights',
+        defaultData: {
+          creatorName: 'Mehedi Hasan (@mehedi.builds)',
+          bioText: 'Helping local brands scale with WhatsApp commerce, short video & smart offers.',
+          primaryBtnText: 'Order via WhatsApp',
+          primaryBtnUrl: 'https://wa.me/8801700000000',
+          linkOne: '🔥 Flash Sale Catalog — Up to 35% Off',
+          linkTwo: '📘 Free F-Commerce Growth Checklist',
+          linkThree: '🎥 Watch Latest Case Study'
+        }
+      },
+      {
+        id: 'caption-studio',
+        code: '11',
+        group: 'growth',
+        categoryLabel: 'Growth • Copywriting',
+        name: 'Bangla & English Caption/Copy Studio',
+        shortName: 'Caption & Copy Studio',
+        subtitle: 'Generate punchy hooks, offer captions & CTA copy for Facebook, TikTok & WhatsApp',
+        defaultData: {
+          languageMode: 'Bilingual (Bangla + English)',
+          campaignGoal: 'Weekend Flash Offer',
+          productOrOffer: 'Handcrafted Leather Wallets & Belts',
+          hookLine: 'স্টক শেষ হওয়ার আগেই লুফে নিন! Limited Weekend Offer ✨',
+          bodyCopy: '100% genuine leather craft built for daily durability. Order today & get express doorstep delivery.',
+          ctaLine: 'Inbox "WALLET" or WhatsApp us to book yours now!'
+        }
+      },
+      {
+        id: 'ai-tool-builder',
+        code: '12',
+        group: 'growth',
+        categoryLabel: 'Growth • AI Meta-Tool',
+        name: 'Custom AI Tool Builder ("AI Chat to Build Tools")',
+        shortName: 'Custom AI Tool Builder',
+        subtitle: 'Describe any custom form or calculator tool and launch it directly into your sidebar',
+        defaultData: {
+          toolTitle: 'Salon Appointment & Service Slip',
+          toolCategory: 'Custom AI Tool',
+          fieldsSpec: 'Client Name, Phone, Service Package, Stylist, Appointment Time, Total Charge',
+          sampleNote: 'Generated by Twelve Tools AI • Ready to use or customize'
+        }
+      }
+    ];
+
+    // Default Persistent State
+    function getDefaultState() {
+      const initialDataByTool = {};
+      BUILT_IN_TOOLS.forEach(t => {
+        initialDataByTool[t.id] = { ...t.defaultData };
+      });
+
+      return {
+        activeToolId: 'whatsapp-invoice',
+        activeView: 'workspace', // 'workspace' | 'templates' | 'ai'
+        activeStudioPanelTab: 'edit', // 'edit' | 'upload' | 'templates'
+        templateIndexByTool: {}, // toolId -> 0..499
+        dataByTool: initialDataByTool,
+        customTools: [], // dynamically built tools from AI Chat
+        style: {
+          paletteId: 'canva',
+          radius: '20px',
+          density: 'normal',
+          showUploadedAsset: true
+        },
+        uploadedAsset: {
+          name: 'Brand Mark / Photo Slot',
+          dataUrl: 'https://placehold.co/96x96/7D2AE8/FFFFFF?text=12+Logo',
+          isImage: true
+        },
+        chatHistory: [
+          {
+            role: 'assistant',
+            text: 'Welcome to Twelve Tools AI! I can auto-fill your current tool, pick from 500 templates per tool, or build a brand-new custom tool for you. Try typing: "Build a tool for Tuition Fee & Batch Receipt".'
+          }
+        ],
+        stockPage: 1,
+        miniStockPage: 1
+      };
+    }
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          dataByTool: { ...def.dataByTool, ...(parsed.dataByTool || {}) },
+          style: { ...def.style, ...(parsed.style || {}) },
+          uploadedAsset: { ...def.uploadedAsset, ...(parsed.uploadedAsset || {}) },
+          customTools: Array.isArray(parsed.customTools) ? parsed.customTools : [],
+          chatHistory: Array.isArray(parsed.chatHistory) && parsed.chatHistory.length ? parsed.chatHistory : def.chatHistory
+        };
+      } catch (err) {
+        console.error('Failed to load saved state:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const badge = document.getElementById('canvas-badge-meta');
+        if (badge) badge.textContent = '• Saved locally';
+      } catch (err) {
+        // If image dataURL exceeds localStorage quota, keep everything else saved
+        try {
+          const fallback = { ...appState, uploadedAsset: { ...appState.uploadedAsset, dataUrl: 'https://placehold.co/96x96/7D2AE8/FFFFFF?text=12+Logo' } };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fallback));
+          showToast('Large image kept in session; other settings saved.', 'info');
+        } catch (_) {}
+      }
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState = getDefaultState();
+      saveState();
+      renderAll();
+      showToast('Studio reset to default templates and sample data.', 'success');
+    }
+
+    // Toast notification helper (never uses alert())
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const colorMap = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3 transition-all ${colorMap[type] || colorMap.info}`;
+      el.innerHTML = `<span>${escapeHTML(message)}</span><button onclick="this.parentElement.remove()" class="text-white/80 hover:text-white font-bold">✕</button>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentElement) el.remove();
+      }, 3400);
+    }
+
+    function escapeHTML(str = '') {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getAllTools() {
+      return [...BUILT_IN_TOOLS, ...appState.customTools];
+    }
+
+    function getActiveTool() {
+      return getAllTools().find(t => t.id === appState.activeToolId) || BUILT_IN_TOOLS[0];
+    }
+
+    function getActivePalette() {
+      return PALETTES.find(p => p.id === appState.style.paletteId) || PALETTES[0];
+    }
+
+    /**
+     * ============================================================================
+     * 500 TEMPLATES PER TOOL ENGINE (6,000 TOTAL TEMPLATES)
+     * ============================================================================
+     */
+    function getTemplateForTool(toolId, index = 0) {
+      const idx = Math.max(0, Math.min(499, Number(index) || 0));
+      const tool = getAllTools().find(t => t.id === toolId) || BUILT_IN_TOOLS[0];
+      const tag = TEMPLATE_TAGS[idx % TEMPLATE_TAGS.length];
+      const palette = PALETTES[idx % PALETTES.length];
+      const moodPrefixes = ['Signature', 'Express', 'Royal', 'Studio', 'Pro', 'Festive', 'Clean', 'Spotlight', 'Boutique', 'Smart'];
+      const moodSuffixes = ['Edition', 'Layout', 'Preset', 'Card', 'Sheet', 'Banner', 'Grid', 'Style', 'Pack', 'Draft'];
+      const prefix = moodPrefixes[idx % moodPrefixes.length];
+      const suffix = moodSuffixes[Math.floor(idx / 10) % moodSuffixes.length];
+
+      return {
+        index: idx,
+        number: idx + 1,
+        code: `#${String(idx + 1).padStart(3, '0')}`,
+        title: `${prefix} ${tool.shortName} ${suffix}`,
+        tag,
+        paletteId: palette.id,
+        primary: palette.primary,
+        secondary: palette.secondary,
+        soft: palette.soft,
+        ribbonLabel: idx === 0 ? 'Featured Starter' : `${tag} • Variant ${idx + 1}`
+      };
+    }
+
+    function getCurrentTemplate(toolId) {
+      const savedIdx = appState.templateIndexByTool[toolId] ?? 0;
+      return getTemplateForTool(toolId, savedIdx);
+    }
+
+    function applyTemplateToTool(toolId, templateIndex, switchToEditor = true) {
+      const tpl = getTemplateForTool(toolId, templateIndex);
+      appState.activeToolId = toolId;
+      appState.templateIndexByTool[toolId] = tpl.index;
+      appState.style.paletteId = tpl.paletteId;
+      appState.stockPage = Math.floor(tpl.index / 20) + 1;
+      appState.miniStockPage = Math.floor(tpl.index / 6) + 1;
+      saveState();
+      if (switchToEditor) {
+        switchView('workspace');
+      } else {
+        renderAll();
+      }
+      showToast(`Applied Template ${tpl.code}: ${tpl.title}`, 'success');
+    }
+
+    /**
+     * ============================================================================
+     * NAVIGATION & VIEW MANAGEMENT
+     * ============================================================================
+     */
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('main-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (!sidebar || !backdrop) return;
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function switchView(viewName) {
+      appState.activeView = viewName;
+      saveState();
+
+      document.getElementById('view-workspace').classList.toggle('hidden', viewName !== 'workspace');
+      document.getElementById('view-templates').classList.toggle('hidden', viewName !== 'templates');
+      document.getElementById('view-ai').classList.toggle('hidden', viewName !== 'ai');
+
+      // Highlight top sidebar mode buttons
+      document.querySelectorAll('.sidebar-mode-btn').forEach(btn => {
+        btn.className = 'sidebar-mode-btn py-2 px-2 rounded-xl text-xs font-semibold flex flex-col items-center gap-1 text-slate-600 hover:bg-slate-100 border border-transparent transition';
+      });
+      const activeModeBtn = document.getElementById(`nav-tab-${viewName}`);
+      if (activeModeBtn) {
+        activeModeBtn.className = 'sidebar-mode-btn py-2 px-2 rounded-xl text-xs font-semibold flex flex-col items-center gap-1 bg-purple-50 text-canvaPurple border border-purple-200/70 transition';
+      }
+
+      if (viewName === 'templates') {
+        renderStockGallery();
+      } else if (viewName === 'ai') {
+        renderAIChatMessages();
+        renderCustomToolsList();
+      } else {
+        renderWorkspace();
+      }
+      toggleMobileSidebar(false);
+    }
+
+    function switchStudioPanelTab(tabName) {
+      appState.activeStudioPanelTab = tabName;
+      saveState();
+
+      ['edit', 'upload', 'templates'].forEach(t => {
+        const contentEl = document.getElementById(`studio-tab-content-${t}`);
+        const btnEl = document.getElementById(`panel-tab-${t}`);
+        if (contentEl) contentEl.classList.toggle('hidden', t !== tabName);
+        if (btnEl) {
+          btnEl.className = t === tabName
+            ? 'studio-panel-btn py-2 px-2 rounded-lg text-xs font-bold bg-white text-canvaPurple shadow-2xs border border-slate-200/80 transition'
+            : 'studio-panel-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+
+      if (tabName === 'templates') {
+        renderMiniTemplateList();
+      }
+    }
+
+    function selectTool(toolId, targetView = null) {
+      const tool = getAllTools().find(t => t.id === toolId);
+      if (!tool) return;
+      appState.activeToolId = tool.id;
+      if (!appState.dataByTool[tool.id]) {
+        appState.dataByTool[tool.id] = { ...tool.defaultData };
+      }
+      appState.stockPage = 1;
+      appState.miniStockPage = 1;
+      saveState();
+
+      if (targetView) {
+        switchView(targetView);
+      } else {
+        renderAll();
+      }
+      toggleMobileSidebar(false);
+    }
+
+    /**
+     * ============================================================================
+     * SIDEBAR & HEADER RENDERING
+     * ============================================================================
+     */
+    function renderSidebar() {
+      const b2bContainer = document.getElementById('sidebar-b2b-list');
+      const b2cContainer = document.getElementById('sidebar-b2c-list');
+      const growthContainer = document.getElementById('sidebar-growth-list');
+      const customSection = document.getElementById('custom-tools-sidebar-section');
+      const customContainer = document.getElementById('sidebar-custom-list');
+      const customBadge = document.getElementById('custom-tools-count-badge');
+
+      const makeItemHTML = (tool) => {
+        const isActive = tool.id === appState.activeToolId;
+        const activeClasses = isActive
+          ? 'bg-purple-50 text-canvaPurple border border-purple-200/80 font-bold shadow-2xs'
+          : 'text-slate-700 hover:bg-slate-100/90 border border-transparent font-medium';
+        const codeBadgeClasses = isActive
+          ? 'canva-gradient text-white'
+          : 'bg-slate-100 text-slate-600';
+
+        return `
+          <button onclick="selectTool('${escapeHTML(tool.id)}')" class="w-full text-left px-2.5 py-2 rounded-xl text-xs flex items-center gap-2.5 transition ${activeClasses}">
+            <span class="w-6 h-6 rounded-lg ${codeBadgeClasses} text-[10px] font-extrabold flex items-center justify-center shrink-0">${escapeHTML(tool.code)}</span>
+            <span class="truncate flex-1">${escapeHTML(tool.shortName)}</span>
+          </button>
+        `;
+      };
+
+      b2bContainer.innerHTML = BUILT_IN_TOOLS.filter(t => t.group === 'b2b').map(makeItemHTML).join('');
+      b2cContainer.innerHTML = BUILT_IN_TOOLS.filter(t => t.group === 'b2c').map(makeItemHTML).join('');
+      growthContainer.innerHTML = BUILT_IN_TOOLS.filter(t => t.group === 'growth').map(makeItemHTML).join('');
+
+      if (appState.customTools.length > 0) {
+        customSection.classList.remove('hidden');
+        customBadge.textContent = String(appState.customTools.length);
+        customContainer.innerHTML = appState.customTools.map(makeItemHTML).join('');
+      } else {
+        customSection.classList.add('hidden');
+      }
+    }
+
+    function renderTopHeader() {
+      const tool = getActiveTool();
+      document.getElementById('active-tool-icon-badge').textContent = tool.code;
+      document.getElementById('active-tool-title').textContent = tool.name;
+      document.getElementById('active-tool-category-pill').textContent = tool.categoryLabel;
+      document.getElementById('active-tool-subtitle').textContent = tool.subtitle;
+    }
+
+    /**
+     * ============================================================================
+     * DYNAMIC FORM EDITOR PER TOOL
+     * ============================================================================
+     */
+    function getFieldDefinitionsForTool(tool) {
+      if (tool.isCustom) {
+        return [
+          { key: 'title', label: 'Tool / Document Title', type: 'text' },
+          { key: 'partyName', label: 'Customer / Client / Student Name', type: 'text' },
+          { key: 'contactPhone', label: 'Phone / WhatsApp', type: 'text' },
+          { key: 'primaryMetric', label: 'Key Amount / Value / Measurement', type: 'text' },
+          { key: 'details', label: 'Items / Measurements / Notes', type: 'textarea' },
+          { key: 'statusNote', label: 'Status / Delivery / Reminder Note', type: 'text' }
+        ];
+      }
+
+      switch (tool.id) {
+        case 'whatsapp-invoice':
+          return [
+            { key: 'shopName', label: 'F-Commerce Shop Name', type: 'text' },
+            { key: 'phone', label: 'Seller WhatsApp / Phone', type: 'text' },
+            { key: 'invoiceNo', label: 'Invoice / Memo ID', type: 'text' },
+            { key: 'customerName', label: 'Customer Name', type: 'text' },
+            { key: 'customerPhone', label: 'Customer Phone', type: 'text' },
+            { key: 'customerAddress', label: 'Delivery Address', type: 'text' },
+            { key: 'itemsText', label: 'Items (one per line: Item x Qty = Price)', type: 'textarea' },
+            { key: 'deliveryCharge', label: 'Delivery Charge (BDT)', type: 'number' },
+            { key: 'discount', label: 'Discount (BDT)', type: 'number' },
+            { key: 'paymentNote', label: 'Payment Method Note', type: 'text' }
+          ];
+        case 'baki-ledger':
+          return [
+            { key: 'shopName', label: 'Shop / Store Name', type: 'text' },
+            { key: 'customerName', label: 'Customer Name ("Baki" Account)', type: 'text' },
+            { key: 'customerPhone', label: 'Customer Mobile (SMS/WhatsApp)', type: 'text' },
+            { key: 'todaySales', label: "Today's Total Sales (BDT)", type: 'number' },
+            { key: 'todayExpense', label: "Today's Expenses (BDT)", type: 'number' },
+            { key: 'previousBaki', label: 'Previous Due / Baki (BDT)', type: 'number' },
+            { key: 'addedBaki', label: 'New Baki Added Today (BDT)', type: 'number' },
+            { key: 'paidToday', label: 'Amount Received Today (BDT)', type: 'number' },
+            { key: 'reminderTone', label: 'Reminder Tone', type: 'select', options: ['Polite & Friendly', 'Gentle Eid/Month-End', 'Firm & Clear'] }
+          ];
+        case 'social-poster':
+          return [
+            { key: 'brandName', label: 'Shop / Restaurant / Coaching Name', type: 'text' },
+            { key: 'headline', label: 'Main Poster Headline', type: 'text' },
+            { key: 'subheadline', label: 'Offer / Subheadline', type: 'text' },
+            { key: 'offerBadge', label: 'Discount / Offer Badge', type: 'text' },
+            { key: 'ctaText', label: 'Call to Action / Contact', type: 'text' },
+            { key: 'footerNote', label: 'Terms / Location Note', type: 'text' }
+          ];
+        case 'biodata-cv':
+          return [
+            { key: 'mode', label: 'Document Format', type: 'select', options: ['Job CV (Bangladeshi Standard)', 'Marriage Biodata (Bangladeshi Standard)'] },
+            { key: 'fullName', label: 'Full Name', type: 'text' },
+            { key: 'fatherName', label: "Father's Name", type: 'text' },
+            { key: 'motherName', label: "Mother's Name", type: 'text' },
+            { key: 'nidOrBirth', label: 'NID / Birth Reg / Height-Complexion', type: 'text' },
+            { key: 'phoneEmail', label: 'Phone & Email', type: 'text' },
+            { key: 'presentAddress', label: 'Present Address', type: 'text' },
+            { key: 'permanentAddress', label: 'Permanent Address (Home District)', type: 'text' },
+            { key: 'educationSummary', label: 'Academic GPA / CGPA Table Summary', type: 'textarea' },
+            { key: 'skillsOrTraits', label: 'Skills / Career or Family Highlights', type: 'textarea' }
+          ];
+        case 'photo-doc-resizer':
+          return [
+            { key: 'applicantName', label: 'Applicant / Document Name', type: 'text' },
+            { key: 'examPreset', label: 'Target Exam / Doc Spec Preset', type: 'select', options: [
+              'BCS / PSC Photo (300x300 px, Max 100 KB)',
+              'Bank Job Application (200x200 px, Max 60 KB)',
+              'NID / Passport Copy Scan (600x400 px, Max 200 KB)',
+              'Signature Strip (300x80 px, Max 60 KB)'
+            ]},
+            { key: 'bgStyle', label: 'Background Tone', type: 'select', options: ['Clean Studio Blue', 'Soft Sky Pastel', 'Pure White', 'Warm Cream'] },
+            { key: 'suitOverlay', label: 'Formal Suit / Blazer Overlay', type: 'select', options: ['Formal Blazer + Tie Overlay (ON)', 'Smart Navy Jacket (ON)', 'Original Photo Only (OFF)'] },
+            { key: 'signatureText', label: 'Signature / Stamp Label', type: 'text' },
+            { key: 'docNotes', label: 'Verification & Size Checklist Note', type: 'text' }
+          ];
+        case 'qr-vcard':
+          return [
+            { key: 'cardType', label: 'QR Mode', type: 'select', options: ['Digital vCard + Menu QR', 'Restaurant Menu QR', 'Contact vCard Only'] },
+            { key: 'displayName', label: 'Business / Person Name', type: 'text' },
+            { key: 'roleOrTagline', label: 'Title / Cuisine Tagline', type: 'text' },
+            { key: 'phone', label: 'Phone Number', type: 'text' },
+            { key: 'email', label: 'Email Address', type: 'text' },
+            { key: 'linkUrl', label: 'Menu URL / Website / Portfolio', type: 'text' },
+            { key: 'featuredList', label: 'Menu Items / Services (one per line)', type: 'textarea' }
+          ];
+        case 'delivery-slip':
+          return [
+            { key: 'trackingId', label: 'Tracking / Parcel ID', type: 'text' },
+            { key: 'senderShop', label: 'Sender / Merchant Shop', type: 'text' },
+            { key: 'recipientName', label: 'Recipient Name', type: 'text' },
+            { key: 'recipientPhone', label: 'Recipient Phone', type: 'text' },
+            { key: 'destinationHub', label: 'Delivery Address & Hub', type: 'text' },
+            { key: 'codAmount', label: 'COD Amount to Collect (BDT)', type: 'number' },
+            { key: 'parcelWeight', label: 'Parcel Weight', type: 'text' },
+            { key: 'courierNote', label: 'Rider / Delivery Instruction', type: 'text' }
+          ];
+        case 'profit-calculator':
+          return [
+            { key: 'productName', label: 'Product / Service Name', type: 'text' },
+            { key: 'sellingPrice', label: 'Selling Price per Unit (BDT)', type: 'number' },
+            { key: 'unitCost', label: 'Sourcing / Manufacturing Cost (BDT)', type: 'number' },
+            { key: 'adSpendPerOrder', label: 'Marketing / Ad Cost per Order (BDT)', type: 'number' },
+            { key: 'packagingCost', label: 'Packaging & Handling (BDT)', type: 'number' },
+            { key: 'unitsSold', label: 'Estimated Orders / Units Sold', type: 'number' }
+          ];
+        case 'event-certificate':
+          return [
+            { key: 'docMode', label: 'Format Type', type: 'select', options: ['Certificate of Achievement', 'Event & Workshop Flyer'] },
+            { key: 'recipientOrEvent', label: 'Recipient Name / Event Title', type: 'text' },
+            { key: 'organizer', label: 'Organization / Institute', type: 'text' },
+            { key: 'dateLabel', label: 'Date / Schedule', type: 'text' },
+            { key: 'description', label: 'Citation / Event Highlights', type: 'textarea' },
+            { key: 'signatory', label: 'Authorized Signatory / Contact', type: 'text' }
+          ];
+        case 'link-in-bio':
+          return [
+            { key: 'creatorName', label: 'Profile / Brand Name & Handle', type: 'text' },
+            { key: 'bioText', label: 'Short Bio Pitch', type: 'textarea' },
+            { key: 'primaryBtnText', label: 'Primary Action Button', type: 'text' },
+            { key: 'primaryBtnUrl', label: 'Primary Action Link', type: 'text' },
+            { key: 'linkOne', label: 'Featured Link #1', type: 'text' },
+            { key: 'linkTwo', label: 'Featured Link #2', type: 'text' },
+            { key: 'linkThree', label: 'Featured Link #3', type: 'text' }
+          ];
+        case 'caption-studio':
+          return [
+            { key: 'languageMode', label: 'Language Style', type: 'select', options: ['Bilingual (Bangla + English)', 'Bangla Only', 'English Only'] },
+            { key: 'campaignGoal', label: 'Campaign Goal', type: 'text' },
+            { key: 'productOrOffer', label: 'Product / Offer Subject', type: 'text' },
+            { key: 'hookLine', label: 'Opening Hook Line', type: 'text' },
+            { key: 'bodyCopy', label: 'Main Persuasive Copy', type: 'textarea' },
+            { key: 'ctaLine', label: 'Call-To-Action Line', type: 'text' }
+          ];
+        case 'ai-tool-builder':
+        default:
+          return [
+            { key: 'toolTitle', label: 'New Tool Name', type: 'text' },
+            { key: 'toolCategory', label: 'Tool Category', type: 'text' },
+            { key: 'fieldsSpec', label: 'Fields Included (comma separated)', type: 'text' },
+            { key: 'sampleNote', label: 'Description / Helper Note', type: 'textarea' }
+          ];
+      }
+    }
+
+    function renderToolForm() {
+      const tool = getActiveTool();
+      const tpl = getCurrentTemplate(tool.id);
+      document.getElementById('current-template-name-label').textContent = `Template ${tpl.code} • ${tpl.title}`;
+
+      const formContainer = document.getElementById('tool-dynamic-form');
+      const currentData = appState.dataByTool[tool.id] || { ...tool.defaultData };
+      const fields = getFieldDefinitionsForTool(tool);
+
+      formContainer.innerHTML = fields.map(f => {
+        const val = currentData[f.key] ?? '';
+        if (f.type === 'textarea') {
+          return `
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">${escapeHTML(f.label)}</label>
+              <textarea rows="3" oninput="handleFieldChange('${escapeHTML(f.key)}', this.value)" class="w-full rounded-xl border border-slate-200 focus:border-canvaPurple focus:outline-none px-3 py-2 text-xs text-slate-800 bg-white">${escapeHTML(val)}</textarea>
+            </div>
+          `;
+        }
+        if (f.type === 'select') {
+          const optsHTML = (f.options || []).map(opt => `<option value="${escapeHTML(opt)}" ${String(val) === String(opt) ? 'selected' : ''}>${escapeHTML(opt)}</option>`).join('');
+          return `
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">${escapeHTML(f.label)}</label>
+              <select onchange="handleFieldChange('${escapeHTML(f.key)}', this.value)" class="w-full rounded-xl border border-slate-200 focus:border-canvaPurple focus:outline-none px-3 py-2 text-xs font-medium text-slate-800 bg-white">
+                ${optsHTML}
+              </select>
+            </div>
+          `;
+        }
+        return `
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">${escapeHTML(f.label)}</label>
+            <input type="${f.type === 'number' ? 'number' : 'text'}" value="${escapeHTML(val)}" oninput="handleFieldChange('${escapeHTML(f.key)}', this.value)" class="w-full rounded-xl border border-slate-200 focus:border-canvaPurple focus:outline-none px-3 py-2 text-xs text-slate-800 bg-white" />
+          </div>
+        `;
+      }).join('');
+
+      // If on AI Tool Builder tool (#12), add a direct "Create This Tool Now" button
+      if (tool.id === 'ai-tool-builder') {
+        formContainer.innerHTML += `
+          <button type="button" onclick="createCustomToolFromBuilderForm()" class="w-full py-2.5 px-4 rounded-xl canva-gradient text-white text-xs font-bold shadow-sm hover:opacity-95 transition mt-2">
+            + Launch & Save This Custom Tool to Sidebar
+          </button>
+        `;
+      }
+    }
+
+    function handleFieldChange(fieldKey, value) {
+      const tool = getActiveTool();
+      if (!appState.dataByTool[tool.id]) {
+        appState.dataByTool[tool.id] = { ...tool.defaultData };
+      }
+      appState.dataByTool[tool.id][fieldKey] = value;
+      saveState();
+      renderCanvasPreview();
+    }
+
+    function randomizeToolSampleData() {
+      const tool = getActiveTool();
+      if (tool.isCustom) {
+        appState.dataByTool[tool.id] = {
+          ...tool.defaultData,
+          partyName: 'Rafiqul Karim',
+          contactPhone: '+880 1718-901234',
+          primaryMetric: '৳1,450',
+          details: 'Updated sample order & measurement entry',
+          statusNote: 'Confirmed & Scheduled'
+        };
+      } else {
+        appState.dataByTool[tool.id] = { ...tool.defaultData };
+      }
+      saveState();
+      renderToolForm();
+      renderCanvasPreview();
+      showToast('Loaded sample values for active tool.', 'info');
+    }
+
+    /**
+     * ============================================================================
+     * UPLOAD & STYLE STUDIO CONTROLS
+     * ============================================================================
+     */
+    function renderUploadAndStylePanel() {
+      const imgEl = document.getElementById('uploaded-asset-img');
+      const titleEl = document.getElementById('uploaded-asset-title');
+      const toggleEl = document.getElementById('show-uploaded-asset-toggle');
+      if (imgEl) imgEl.src = appState.uploadedAsset.dataUrl || 'https://placehold.co/96x96/7D2AE8/FFFFFF?text=12+Logo';
+      if (titleEl) titleEl.textContent = appState.uploadedAsset.name || 'Uploaded Asset';
+      if (toggleEl) toggleEl.checked = Boolean(appState.style.showUploadedAsset);
+
+      const paletteGrid = document.getElementById('theme-palette-grid');
+      if (paletteGrid) {
+        paletteGrid.innerHTML = PALETTES.map(p => {
+          const active = appState.style.paletteId === p.id;
+          return `
+            <button type="button" onclick="selectPalette('${p.id}')" title="${escapeHTML(p.name)}" class="p-2 rounded-xl border ${active ? 'border-canvaPurple ring-2 ring-purple-200 bg-purple-50/40' : 'border-slate-200 hover:border-slate-300'} flex flex-col items-center gap-1 transition">
+              <div class="w-full h-5 rounded-lg flex overflow-hidden">
+                <span class="w-1/2 h-full" style="background:${p.primary}"></span>
+                <span class="w-1/2 h-full" style="background:${p.secondary}"></span>
+              </div>
+              <span class="text-[10px] font-semibold text-slate-700 truncate w-full text-center">${escapeHTML(p.name.split(' ')[0])}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const radiusSel = document.getElementById('style-radius-select');
+      const densitySel = document.getElementById('style-density-select');
+      if (radiusSel) radiusSel.value = appState.style.radius || '20px';
+      if (densitySel) densitySel.value = appState.style.density || 'normal';
+    }
+
+    function handleStudioFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (file.size > 4 * 1024 * 1024) {
+        showToast('Please select a file smaller than 4 MB.', 'error');
+        return;
+      }
+
+      if (file.name.endsWith('.json') || file.type === 'application/json') {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            const tool = getActiveTool();
+            if (parsed && typeof parsed === 'object') {
+              appState.dataByTool[tool.id] = { ...(appState.dataByTool[tool.id] || {}), ...parsed };
+              saveState();
+              renderToolForm();
+              renderCanvasPreview();
+              showToast(`Imported JSON fields into ${tool.shortName}.`, 'success');
+            }
+          } catch (_) {
+            showToast('Invalid JSON file format.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        return;
+      }
+
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          appState.uploadedAsset = {
+            name: file.name,
+            dataUrl: String(reader.result),
+            isImage: true
+          };
+          appState.style.showUploadedAsset = true;
+          saveState();
+          renderUploadAndStylePanel();
+          renderCanvasPreview();
+          showToast(`Uploaded "${file.name}" to studio canvas.`, 'success');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        appState.uploadedAsset.name = file.name;
+        saveState();
+        renderUploadAndStylePanel();
+        showToast(`Attached file "${file.name}".`, 'info');
+      }
+    }
+
+    function clearUploadedAsset() {
+      appState.uploadedAsset = {
+        name: 'Brand Mark / Photo Slot',
+        dataUrl: 'https://placehold.co/96x96/7D2AE8/FFFFFF?text=12+Logo',
+        isImage: true
+      };
+      saveState();
+      renderUploadAndStylePanel();
+      renderCanvasPreview();
+      showToast('Reset uploaded asset slot.', 'info');
+    }
+
+    function selectPalette(paletteId) {
+      appState.style.paletteId = paletteId;
+      saveState();
+      renderUploadAndStylePanel();
+      renderCanvasPreview();
+    }
+
+    function updateCanvasStyle(prop, value) {
+      appState.style[prop] = value;
+      saveState();
+      renderCanvasPreview();
+    }
+
+    function downloadCurrentStateJSON() {
+      const tool = getActiveTool();
+      const payload = {
+        tool: tool.name,
+        template: getCurrentTemplate(tool.id),
+        data: appState.dataByTool[tool.id] || {},
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${tool.id}-project.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded project JSON.', 'success');
+    }
+
+    /**
+     * ============================================================================
+     * LIVE CANVAS RENDERER & COPYABLE OUTPUT GENERATOR
+     * ============================================================================
+     */
+    function parseInvoiceItems(itemsText = '') {
+      return String(itemsText)
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => {
+          const parts = line.split('=');
+          const label = (parts[0] || 'Item').trim();
+          const amt = Number((parts[1] || '0').replace(/[^\d.]/g, '')) || 0;
+          return { label, amt };
+        });
+    }
+
+    function renderCanvasPreview() {
+      const showAssetToggle = document.getElementById('show-uploaded-asset-toggle');
+      if (showAssetToggle) {
+        appState.style.showUploadedAsset = showAssetToggle.checked;
+      }
+
+      const tool = getActiveTool();
+      const tpl = getCurrentTemplate(tool.id);
+      const pal = getActivePalette();
+      const d = appState.dataByTool[tool.id] || { ...tool.defaultData };
+      const canvasEl = document.getElementById('live-design-canvas');
+      const outBox = document.getElementById('formatted-output-box');
+
+      const padClass = appState.style.density === 'compact' ? 'p-4 sm:p-5' : appState.style.density === 'spacious' ? 'p-6 sm:p-8' : 'p-5 sm:p-6';
+      canvasEl.style.borderRadius = appState.style.radius || '20px';
+
+      const assetImgHTML = appState.style.showUploadedAsset
+        ? `<img src="${escapeHTML(appState.uploadedAsset.dataUrl)}" alt="Asset" onerror="this.src='https://placehold.co/80x80/7D2AE8/FFFFFF?text=12'" class="w-14 h-14 rounded-2xl object-cover border border-white/40 bg-white shrink-0 shadow-2xs" />`
+        : '';
+
+      let cardHTML = '';
+      let shareText = '';
+
+      if (tool.isCustom) {
+        cardHTML = `
+          <div style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})" class="p-5 sm:p-6 text-white flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Custom AI Tool • ${escapeHTML(tpl.code)}</span>
+              <h3 class="text-xl font-extrabold mt-1.5">${escapeHTML(d.title || tool.name)}</h3>
+              <p class="text-xs text-white/85 mt-0.5">${escapeHTML(d.statusNote || '')}</p>
+            </div>
+            ${assetImgHTML}
+          </div>
+          <div class="${padClass} space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-[11px] text-slate-500 font-medium">Client / Recipient</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">${escapeHTML(d.partyName || '—')}</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-[11px] text-slate-500 font-medium">Contact</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">${escapeHTML(d.contactPhone || '—')}</div>
+              </div>
+              <div class="p-3 rounded-2xl border" style="background:${pal.soft}; border-color:${pal.primary}30">
+                <div class="text-[11px] font-semibold" style="color:${pal.primary}">Highlight Value</div>
+                <div class="text-base font-extrabold text-slate-900 mt-0.5">${escapeHTML(d.primaryMetric || '—')}</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs font-bold text-slate-700 mb-1">Details & Records</div>
+              <p class="text-xs sm:text-sm text-slate-700 whitespace-pre-line">${escapeHTML(d.details || '')}</p>
+            </div>
+          </div>
+        `;
+        shareText = `*${d.title || tool.name}*\nClient: ${d.partyName || '-'}\nPhone: ${d.contactPhone || '-'}\nSummary: ${d.primaryMetric || '-'}\n${d.details || ''}`;
+      } else if (tool.id === 'whatsapp-invoice') {
+        const items = parseInvoiceItems(d.itemsText);
+        const subtotal = items.reduce((sum, it) => sum + it.amt, 0);
+        const delivery = Number(d.deliveryCharge) || 0;
+        const discount = Number(d.discount) || 0;
+        const grandTotal = Math.max(0, subtotal + delivery - discount);
+
+        const rowsHTML = items.map(it => `
+          <div class="flex items-center justify-between py-2 border-b border-dashed border-slate-200 text-xs sm:text-sm">
+            <span class="font-medium text-slate-700">${escapeHTML(it.label)}</span>
+            <span class="font-bold text-slate-900">৳${it.amt.toLocaleString()}</span>
+          </div>
+        `).join('');
+
+        cardHTML = `
+          <div style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})" class="p-5 sm:p-6 text-white flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${assetImgHTML}
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">WhatsApp Memo • ${escapeHTML(tpl.code)}</span>
+                <h3 class="text-xl font-extrabold mt-1">${escapeHTML(d.shopName)}</h3>
+                <p class="text-xs text-white/90">${escapeHTML(d.phone)} • ${escapeHTML(d.invoiceNo)}</p>
+              </div>
+            </div>
+            <div class="text-right hidden sm:block">
+              <div class="text-[11px] text-white/80">Total Payable</div>
+              <div class="text-2xl font-extrabold">৳${grandTotal.toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="${padClass} space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-100 text-xs">
+              <div>
+                <span class="text-slate-400 font-semibold block">Billed To</span>
+                <span class="font-bold text-slate-900 text-sm">${escapeHTML(d.customerName)}</span>
+                <span class="block text-slate-600">${escapeHTML(d.customerPhone)}</span>
+              </div>
+              <div>
+                <span class="text-slate-400 font-semibold block">Delivery Address</span>
+                <span class="font-medium text-slate-800">${escapeHTML(d.customerAddress)}</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Order Items</div>
+              ${rowsHTML || '<p class="text-xs text-slate-400">Add items in the editor panel.</p>'}
+            </div>
+            <div class="space-y-1.5 text-xs sm:text-sm pt-1">
+              <div class="flex justify-between text-slate-600"><span>Subtotal</span><span>৳${subtotal.toLocaleString()}</span></div>
+              <div class="flex justify-between text-slate-600"><span>Delivery Charge</span><span>+৳${delivery.toLocaleString()}</span></div>
+              <div class="flex justify-between text-emerald-600 font-medium"><span>Discount</span><span>-৳${discount.toLocaleString()}</span></div>
+              <div class="flex justify-between items-center pt-2 border-t border-slate-200 text-base font-extrabold text-slate-900">
+                <span>Grand Total</span>
+                <span style="color:${pal.primary}">৳${grandTotal.toLocaleString()}</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-2xl text-xs font-semibold flex items-center justify-between" style="background:${pal.soft}; color:${pal.primary}">
+              <span>Payment: ${escapeHTML(d.paymentNote)}</span>
+              <span>Thank you for shopping!</span>
+            </div>
+          </div>
+        `;
+
+        const itemLines = items.map(i => `• ${i.label} — ৳${i.amt}`).join('\n');
+        shareText = `🧾 *${d.shopName}* (${d.invoiceNo})\nCustomer: ${d.customerName} (${d.customerPhone})\nAddress: ${d.customerAddress}\n\n${itemLines}\nDelivery: ৳${delivery} | Discount: -৳${discount}\n*Total Payable: ৳${grandTotal}*\n(${d.paymentNote})\nContact: ${d.phone}`;
+      } else if (tool.id === 'baki-ledger') {
+        const sales = Number(d.todaySales) || 0;
+        const expense = Number(d.todayExpense) || 0;
+        const netCash = sales - expense;
+        const prevBaki = Number(d.previousBaki) || 0;
+        const addedBaki = Number(d.addedBaki) || 0;
+        const paidToday = Number(d.paidToday) || 0;
+        const totalDue = Math.max(0, prevBaki + addedBaki - paidToday);
+
+        cardHTML = `
+          <div style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})" class="p-5 sm:p-6 text-white flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Baki & Cashflow • ${escapeHTML(tpl.code)}</span>
+              <h3 class="text-xl font-extrabold mt-1">${escapeHTML(d.shopName)}</h3>
+              <p class="text-xs text-white/90">Customer: ${escapeHTML(d.customerName)} (${escapeHTML(d.customerPhone)})</p>
+            </div>
+            ${assetImgHTML}
+          </div>
+          <div class="${padClass} space-y-4">
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-3 rounded-2xl bg-emerald-50/80 border border-emerald-100">
+                <div class="text-[11px] font-semibold text-emerald-700">Today Sales</div>
+                <div class="text-base sm:text-lg font-extrabold text-emerald-900">৳${sales.toLocaleString()}</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-50/80 border border-rose-100">
+                <div class="text-[11px] font-semibold text-rose-700">Expenses</div>
+                <div class="text-base sm:text-lg font-extrabold text-rose-900">৳${expense.toLocaleString()}</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-[11px] font-semibold text-slate-600">Net Cashflow</div>
+                <div class="text-base sm:text-lg font-extrabold text-slate-900">৳${netCash.toLocaleString()}</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border-2" style="background:${pal.soft}; border-color:${pal.primary}40">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider" style="color:${pal.primary}">Outstanding Customer Baki (Due)</div>
+                  <div class="text-xs text-slate-600 mt-0.5">Prev ৳${prevBaki.toLocaleString()} + New ৳${addedBaki.toLocaleString()} − Paid ৳${paidToday.toLocaleString()}</div>
+                </div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">৳${totalDue.toLocaleString()}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        shareText = `Assalamu Alaikum ${d.customerName} bhai/apu, polite reminder from *${d.shopName}* (${d.reminderTone}). Your current Baki/Due balance is *৳${totalDue.toLocaleString()}*. Please clear when convenient. JazakAllah Khair!`;
+      } else if (tool.id === 'social-poster') {
+        cardHTML = `
+          <div style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})" class="p-6 sm:p-8 text-white relative">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="flex items-center gap-2.5">
+                ${assetImgHTML}
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full inline-block">${escapeHTML(d.brandName)}</div>
+                  <div class="text-[11px] text-white/80 mt-1">Template ${escapeHTML(tpl.code)} • ${escapeHTML(tpl.tag)}</div>
+                </div>
+              </div>
+              <span class="px-3.5 py-1.5 rounded-full bg-white text-slate-900 font-extrabold text-xs sm:text-sm shadow-sm shrink-0">${escapeHTML(d.offerBadge)}</span>
+            </div>
+            <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">${escapeHTML(d.headline)}</h3>
+            <p class="text-sm sm:text-base text-white/95 mt-2.5 max-w-xl font-medium">${escapeHTML(d.subheadline)}</p>
+            <div class="mt-6 pt-4 border-t border-white/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="font-bold bg-black/20 px-3.5 py-2 rounded-xl">${escapeHTML(d.ctaText)}</span>
+              <span class="text-white/90 font-medium">${escapeHTML(d.footerNote)}</span>
+            </div>
+          </div>
+        `;
+        shareText = `🎉 *${d.headline}* (${d.offerBadge})\n${d.subheadline}\n\n🏷️ ${d.brandName}\n📞 ${d.ctaText}\n${d.footerNote}`;
+      } else if (tool.id === 'biodata-cv') {
+        cardHTML = `
+          <div class="${padClass} space-y-4">
+            <div style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})" class="p-5 rounded-2xl text-white flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                ${assetImgHTML}
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">${escapeHTML(d.mode)}</span>
+                  <h3 class="text-xl sm:text-2xl font-extrabold mt-1">${escapeHTML(d.fullName)}</h3>
+                  <p class="text-xs text-white/90">${escapeHTML(d.phoneEmail)}</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold bg-white/20 px-2.5 py-1 rounded-lg hidden sm:inline">${escapeHTML(tpl.code)}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-slate-400 block">Father's Name</span><strong class="text-slate-900">${escapeHTML(d.fatherName)}</strong></div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-slate-400 block">Mother's Name</span><strong class="text-slate-900">${escapeHTML(d.motherName)}</strong></div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-slate-400 block">NID / Personal Info</span><strong class="text-slate-900">${escapeHTML(d.nidOrBirth)}</strong></div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100"><span class="text-slate-400 block">Permanent Address</span><strong class="text-slate-900">${escapeHTML(d.permanentAddress)}</strong></div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+              <div class="font-bold text-slate-800 mb-1">Present Address</div>
+              <div class="text-slate-700">${escapeHTML(d.presentAddress)}</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl border text-xs" style="background:${pal.soft}; border-color:${pal.primary}30">
+              <div class="font-bold mb-1" style="color:${pal.primary}">Academic Qualifications & GPA/CGPA</div>
+              <div class="text-slate-800 whitespace-pre-line font-medium">${escapeHTML(d.educationSummary)}</div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+              <div class="font-bold text-slate-800 mb-1">Skills & Profile Highlights</div>
+              <div class="text-slate-700 whitespace-pre-line">${escapeHTML(d.skillsOrTraits)}</div>
+            </div>
+          </div>
+        `;
+        shareText = `*${d.fullName}* — ${d.mode}\nFather: ${d.fatherName} | Mother: ${d.motherName}\n${d.nidOrBirth}\nPresent: ${d.presentAddress}\nPermanent: ${d.permanentAddress}\nEducation: ${d.educationSummary}\nHighlights: ${d.skillsOrTraits}`;
+      } else if (tool.id === 'photo-doc-resizer') {
+        const bgMap = {
+          'Clean Studio Blue': 'from-sky-100 to-blue-200 text-blue-950',
+          'Soft Sky Pastel': 'from-cyan-50 to-teal-100 text-teal-950',
+          'Pure White': 'from-white to-slate-100 text-slate-900',
+          'Warm Cream': 'from-amber-50 to-orange-100 text-amber-950'
+        };
+        const bgCls = bgMap[d.bgStyle] || bgMap['Clean Studio Blue'];
+        const suitOn = String(d.suitOverlay).includes('(ON)');
+
+        cardHTML = `
+          <div class="${padClass} space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-purple-50 text-canvaPurple">Exam & Gov Doc Spec • ${escapeHTML(tpl.code)}</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-1">${escapeHTML(d.examPreset)}</h3>
+              </div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Spec Ready</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <!-- Simulated Framed Photo Card -->
+              <div class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="w-40 h-40 rounded-2xl bg-gradient-to-b ${bgCls} border-2 border-slate-300 flex flex-col items-center justify-between p-2.5 relative overflow-hidden shadow-xs">
+                  <img src="${escapeHTML(appState.uploadedAsset.dataUrl)}" alt="Applicant" onerror="this.src='https://placehold.co/120x120/1D4ED8/FFFFFF?text=Photo'" class="w-20 h-20 rounded-xl object-cover border border-white shadow-2xs" />
+                  ${suitOn ? `<div class="w-full py-1 px-2 rounded-lg text-[10px] font-extrabold text-white text-center shadow-2xs" style="background:${pal.primary}">${escapeHTML(d.suitOverlay.replace(' (ON)', ''))}</div>` : `<div class="text-[10px] font-semibold opacity-75">Natural Frame</div>`}
+                </div>
+                <div class="mt-2.5 px-4 py-1.5 rounded-lg bg-white border border-slate-200 text-xs italic font-semibold text-slate-700">
+                  Sig: ${escapeHTML(d.signatureText)}
+                </div>
+              </div>
+
+              <!-- Spec Checklist -->
+              <div class="space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                  <span class="text-slate-400 block">Applicant</span>
+                  <strong class="text-slate-900 text-sm">${escapeHTML(d.applicantName)}</strong>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                  <span class="text-slate-400 block">Background</span>
+                  <strong class="text-slate-900">${escapeHTML(d.bgStyle)}</strong>
+                </div>
+                <div class="p-3 rounded-xl border" style="background:${pal.soft}; border-color:${pal.primary}30">
+                  <span class="font-bold block" style="color:${pal.primary}">Checklist</span>
+                  <span class="text-slate-700">${escapeHTML(d.docNotes)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        shareText = `Photo/Doc Spec Checked — ${d.applicantName}\nPreset: ${d.examPreset}\nBackground: ${d.bgStyle} | Suit Overlay: ${d.suitOverlay}\nNote: ${d.docNotes}`;
+      } else if (tool.id === 'qr-vcard') {
+        const qrPayload = encodeURIComponent(`BEGIN:VCARD\nVERSION:3.0\nFN:${d.displayName}\nTEL:${d.phone}\nEMAIL:${d.email}\nURL:${d.linkUrl}\nEND:VCARD`);
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${qrPayload}`;
+        const menuLines = String(d.featuredList || '').split('\n').map(l => l.trim()).filter(Boolean);
+
+        cardHTML = `
+          <div class="${padClass} space-y-4">
+            <div style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})" class="p-5 rounded-2xl text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                ${assetImgHTML}
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">${escapeHTML(d.cardType)} • ${escapeHTML(tpl.code)}</span>
+                  <h3 class="text-xl font-extrabold mt-1">${escapeHTML(d.displayName)}</h3>
+                  <p class="text-xs text-white/90">${escapeHTML(d.roleOrTagline)}</p>
+                  <p class="text-xs text-white/85 mt-1.5">${escapeHTML(d.phone)} • ${escapeHTML(d.email)}</p>
+                  <p class="text-[11px] text-white/80 underline mt-0.5">${escapeHTML(d.linkUrl)}</p>
+                </div>
+              </div>
+              <div class="bg-white p-2.5 rounded-2xl shadow-sm self-center sm:self-auto shrink-0">
+                <img src="${qrUrl}" alt="QR Code" onerror="this.src='https://placehold.co/140x140/0E1318/FFFFFF?text=QR+CODE'" class="w-28 h-28 object-contain" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Menu / Services Preview</div>
+              <div class="space-y-1.5 text-xs sm:text-sm">
+                ${menuLines.map(line => `<div class="p-2 rounded-xl bg-white border border-slate-100 font-medium text-slate-800">${escapeHTML(line)}</div>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+        shareText = `*${d.displayName}* — ${d.roleOrTagline}\nPhone: ${d.phone}\nEmail: ${d.email}\nLink/Menu: ${d.linkUrl}\n\n${d.featuredList}`;
+      } else if (tool.id === 'delivery-slip') {
+        const cod = Number(d.codAmount) || 0;
+        cardHTML = `
+          <div class="${padClass} space-y-4">
+            <div class="flex items-center justify-between border-b border-dashed border-slate-300 pb-4">
+              <div class="flex items-center gap-3">
+                ${assetImgHTML}
+                <div>
+                  <span class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full text-white" style="background:${pal.primary}">Courier & COD Slip • ${escapeHTML(tpl.code)}</span>
+                  <h3 class="text-lg font-extrabold text-slate-900 mt-1">Tracking ID: ${escapeHTML(d.trackingId)}</h3>
+                  <p class="text-xs text-slate-500">Merchant: ${escapeHTML(d.senderShop)} • Weight: ${escapeHTML(d.parcelWeight)}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] font-bold text-slate-400 uppercase">COD Collect</div>
+                <div class="text-2xl font-extrabold" style="color:${pal.primary}">৳${cod.toLocaleString()}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <div class="text-slate-400 font-semibold mb-1">Recipient</div>
+                <div class="font-bold text-slate-900 text-sm">${escapeHTML(d.recipientName)}</div>
+                <div class="text-slate-700 font-medium mt-0.5">${escapeHTML(d.recipientPhone)}</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <div class="text-slate-400 font-semibold mb-1">Hub & Address</div>
+                <div class="font-bold text-slate-900">${escapeHTML(d.destinationHub)}</div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl text-xs font-medium" style="background:${pal.soft}; color:${pal.primary}">
+              Rider Note: ${escapeHTML(d.courierNote)}
+            </div>
+          </div>
+        `;
+        shareText = `📦 *Delivery Slip: ${d.trackingId}*\nFrom: ${d.senderShop} (${d.parcelWeight})\nTo: ${d.recipientName} (${d.recipientPhone})\nHub/Address: ${d.destinationHub}\n*COD Amount: ৳${cod.toLocaleString()}*\nNote: ${d.courierNote}`;
+      } else if (tool.id === 'profit-calculator') {
+        const sell = Number(d.sellingPrice) || 0;
+        const cost = Number(d.unitCost) || 0;
+        const ad = Number(d.adSpendPerOrder) || 0;
+        const pack = Number(d.packagingCost) || 0;
+        const units = Math.max(1, Number(d.unitsSold) || 1);
+        const profitPerUnit = sell - cost - ad - pack;
+        const totalRevenue = sell * units;
+        const totalNetProfit = profitPerUnit * units;
+        const marginPct = sell > 0 ? ((profitPerUnit / sell) * 100).toFixed(1) : '0.0';
+
+        cardHTML = `
+          <div style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})" class="p-5 sm:p-6 text-white flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Margin & ROI Report • ${escapeHTML(tpl.code)}</span>
+              <h3 class="text-xl font-extrabold mt-1">${escapeHTML(d.productName)}</h3>
+              <p class="text-xs text-white/90">Volume: ${units.toLocaleString()} Units • Net Margin: ${marginPct}%</p>
+            </div>
+            ${assetImgHTML}
+          </div>
+          <div class="${padClass} space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs text-slate-500">Gross Revenue</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">৳${totalRevenue.toLocaleString()}</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="text-xs text-slate-500">Profit / Unit</div>
+                <div class="text-lg font-extrabold ${profitPerUnit >= 0 ? 'text-emerald-600' : 'text-rose-600'} mt-0.5">৳${profitPerUnit.toLocaleString()}</div>
+              </div>
+              <div class="p-3.5 rounded-2xl border" style="background:${pal.soft}; border-color:${pal.primary}35">
+                <div class="text-xs font-bold" style="color:${pal.primary}">Total Net Profit</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">৳${totalNetProfit.toLocaleString()}</div>
+              </div>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-100 flex flex-wrap justify-between gap-2">
+              <span>Sell: <strong>৳${sell}</strong></span>
+              <span>Cost: <strong>৳${cost}</strong></span>
+              <span>Ads: <strong>৳${ad}</strong></span>
+              <span>Pack: <strong>৳${pack}</strong></span>
+            </div>
+          </div>
+        `;
+        shareText = `📊 *Profit Summary: ${d.productName}*\nUnits: ${units} | Revenue: ৳${totalRevenue.toLocaleString()}\nProfit/Unit: ৳${profitPerUnit.toLocaleString()} (${marginPct}% margin)\n*Net Profit: ৳${totalNetProfit.toLocaleString()}*`;
+      } else if (tool.id === 'event-certificate') {
+        cardHTML = `
+          <div class="${padClass}">
+            <div class="rounded-2xl border-4 p-5 sm:p-7 text-center space-y-3" style="border-color:${pal.primary}; background:${pal.soft}">
+              <div class="flex items-center justify-center gap-2.5">
+                ${assetImgHTML}
+                <span class="text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full text-white" style="background:${pal.primary}">${escapeHTML(d.docMode)}</span>
+              </div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">${escapeHTML(d.organizer)} • ${escapeHTML(tpl.code)}</p>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${escapeHTML(d.recipientOrEvent)}</h3>
+              <p class="text-xs sm:text-sm text-slate-700 max-w-lg mx-auto leading-relaxed">${escapeHTML(d.description)}</p>
+              <div class="pt-4 mt-2 border-t border-slate-300/60 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-slate-700">
+                <span>Date: ${escapeHTML(d.dateLabel)}</span>
+                <span>${escapeHTML(d.signatory)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        shareText = `🏆 *${d.docMode}*\n${d.recipientOrEvent}\nOrganized by: ${d.organizer} (${d.dateLabel})\n${d.description}\n— ${d.signatory}`;
+      } else if (tool.id === 'link-in-bio') {
+        cardHTML = `
+          <div class="${padClass} flex flex-col items-center text-center space-y-3.5">
+            <div class="w-full rounded-2xl p-5 text-white" style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})">
+              <div class="flex justify-center mb-2">${assetImgHTML}</div>
+              <span class="text-[10px] font-bold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">Link-in-Bio • ${escapeHTML(tpl.code)}</span>
+              <h3 class="text-xl font-extrabold mt-1.5">${escapeHTML(d.creatorName)}</h3>
+              <p class="text-xs text-white/90 mt-1 max-w-md mx-auto">${escapeHTML(d.bioText)}</p>
+              <div class="mt-3 inline-block px-4 py-2 rounded-xl bg-white text-slate-900 text-xs font-extrabold shadow-xs">${escapeHTML(d.primaryBtnText)}</div>
+            </div>
+            <div class="w-full space-y-2 text-xs sm:text-sm font-bold text-slate-800">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-purple-300">${escapeHTML(d.linkOne)}</div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-purple-300">${escapeHTML(d.linkTwo)}</div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-purple-300">${escapeHTML(d.linkThree)}</div>
+            </div>
+          </div>
+        `;
+        shareText = `🔗 *${d.creatorName}*\n${d.bioText}\n\n👉 ${d.primaryBtnText}: ${d.primaryBtnUrl}\n• ${d.linkOne}\n• ${d.linkTwo}\n• ${d.linkThree}`;
+      } else if (tool.id === 'caption-studio') {
+        cardHTML = `
+          <div class="${padClass} space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-3 py-1 rounded-full" style="background:${pal.soft}; color:${pal.primary}">${escapeHTML(d.languageMode)} • ${escapeHTML(d.campaignGoal)}</span>
+              <span class="text-xs font-bold text-slate-400">Template ${escapeHTML(tpl.code)}</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+              <div class="text-xs font-bold uppercase text-slate-400">Subject: ${escapeHTML(d.productOrOffer)}</div>
+              <p class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHTML(d.hookLine)}</p>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHTML(d.bodyCopy)}</p>
+              <p class="text-xs sm:text-sm font-bold pt-1" style="color:${pal.primary}">${escapeHTML(d.ctaLine)}</p>
+            </div>
+          </div>
+        `;
+        shareText = `${d.hookLine}\n\n${d.bodyCopy}\n\n${d.ctaLine}`;
+      } else {
+        // AI Tool Builder (#12)
+        cardHTML = `
+          <div style="background: linear-gradient(135deg, ${pal.primary}, ${pal.secondary})" class="p-5 sm:p-6 text-white flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">AI Custom Tool Blueprint • ${escapeHTML(tpl.code)}</span>
+              <h3 class="text-xl font-extrabold mt-1">${escapeHTML(d.toolTitle)}</h3>
+              <p class="text-xs text-white/90">Category: ${escapeHTML(d.toolCategory)}</p>
+            </div>
+            ${assetImgHTML}
+          </div>
+          <div class="${padClass} space-y-4">
+            <div>
+              <div class="text-xs font-bold text-slate-700 mb-2">Generated Form Fields</div>
+              <div class="flex flex-wrap gap-2">
+                ${String(d.fieldsSpec || '').split(',').map(f => f.trim()).filter(Boolean).map(f => `<span class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-200/70">${escapeHTML(f)}</span>`).join('')}
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">${escapeHTML(d.sampleNote)}</p>
+          </div>
+        `;
+        shareText = `🛠️ *Custom AI Tool: ${d.toolTitle}*\nCategory: ${d.toolCategory}\nFields: ${d.fieldsSpec}\n${d.sampleNote}`;
+      }
+
+      canvasEl.innerHTML = cardHTML;
+      if (outBox) outBox.value = shareText;
+    }
+
+    function copyShareableTextOutput() {
+      const box = document.getElementById('formatted-output-box');
+      if (!box) return;
+      box.select();
+      box.setSelectionRange(0, 999999);
+      try {
+        document.execCommand('copy');
+        showToast('Copied text to clipboard!', 'success');
+      } catch (_) {
+        showToast('Select and copy the text box below.', 'info');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * EXPORT LIVE CANVAS TO PNG USING SVG FOREIGNOBJECT + CANVAS
+     * ============================================================================
+     */
+    function exportCurrentDesignPNG() {
+      const canvasNode = document.getElementById('live-design-canvas');
+      const tool = getActiveTool();
+      if (!canvasNode) return;
+
+      try {
+        const rect = canvasNode.getBoundingClientRect();
+        const width = Math.max(400, Math.round(rect.width));
+        const height = Math.max(260, Math.round(rect.height));
+
+        const cloned = canvasNode.cloneNode(true);
+        cloned.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+
+        const svgString = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+            <foreignObject width="100%" height="100%">
+              <div xmlns="http://www.w3.org/1999/xhtml" style="font-family: Inter, sans-serif; width: ${width}px; height: ${height}px;">
+                ${cloned.outerHTML}
+              </div>
+            </foreignObject>
+          </svg>
+        `;
+
+        const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = () => {
+          const outCanvas = document.createElement('canvas');
+          outCanvas.width = width * 2;
+          outCanvas.height = height * 2;
+          const ctx = outCanvas.getContext('2d');
+          ctx.scale(2, 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          URL.revokeObjectURL(url);
+
+          outCanvas.toBlob((blob) => {
+            if (!blob) {
+              showToast('Use Print / Save PDF to export this design.', 'info');
+              return;
+            }
+            const dlUrl = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = dlUrl;
+            a.download = `${tool.id}-twelve-tools.png`;
+            a.click();
+            URL.revokeObjectURL(dlUrl);
+            showToast(`Exported ${tool.shortName} PNG!`, 'success');
+          }, 'image/png');
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          showToast('Browser blocked SVG image export; use Print / Save PDF.', 'info');
+        };
+        img.src = url;
+      } catch (err) {
+        showToast('Unable to render PNG directly; use Print / Save PDF.', 'info');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 500 TEMPLATES PER TOOL GALLERY (FULL VIEW + MINI STUDIO PICKER)
+     * ============================================================================
+     */
+    function getFilteredTemplatesForTool(toolId, searchText = '', tagFilter = 'all') {
+      const q = searchText.trim().toLowerCase();
+      const results = [];
+      for (let i = 0; i < 500; i++) {
+        const tpl = getTemplateForTool(toolId, i);
+        const matchesTag = tagFilter === 'all' || tpl.tag === tagFilter;
+        const matchesQuery = !q ||
+          tpl.title.toLowerCase().includes(q) ||
+          tpl.code.toLowerCase().includes(q) ||
+          String(tpl.number) === q.replace('#', '') ||
+          tpl.tag.toLowerCase().includes(q);
+        if (matchesTag && matchesQuery) {
+          results.push(tpl);
+        }
+      }
+      return results;
+    }
+
+    function renderStockGallery() {
+      const tool = getActiveTool();
+      const selectEl = document.getElementById('stock-tool-select');
+      if (selectEl) {
+        selectEl.innerHTML = getAllTools().map(t => `<option value="${escapeHTML(t.id)}" ${t.id === tool.id ? 'selected' : ''}>${escapeHTML(t.code)} • ${escapeHTML(t.shortName)} (500)</option>`).join('');
+      }
+
+      document.getElementById('stock-gallery-heading').textContent = `500 Templates for ${tool.name}`;
+      applyStockFilters();
+    }
+
+    function applyStockFilters() {
+      const tool = getActiveTool();
+      const q = document.getElementById('stock-search-input')?.value || '';
+      const tag = document.getElementById('stock-tag-select')?.value || 'all';
+      const filtered = getFilteredTemplatesForTool(tool.id, q, tag);
+
+      const perPage = 20;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (appState.stockPage > totalPages) appState.stockPage = 1;
+      if (appState.stockPage < 1) appState.stockPage = 1;
+
+      const start = (appState.stockPage - 1) * perPage;
+      const pageItems = filtered.slice(start, start + perPage);
+
+      document.getElementById('stock-filtered-count').textContent = `Showing ${filtered.length} of 500 templates`;
+      document.getElementById('stock-pagination-summary').textContent = `Page ${appState.stockPage} of ${totalPages} (${filtered.length} matching templates)`;
+      document.getElementById('stock-prev-btn').disabled = appState.stockPage <= 1;
+      document.getElementById('stock-next-btn').disabled = appState.stockPage >= totalPages;
+
+      const grid = document.getElementById('stock-templates-grid');
+      if (!pageItems.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">No templates match your filter. Try clearing the search query.</div>`;
+        return;
+      }
+
+      grid.innerHTML = pageItems.map(tpl => `
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-card hover:-translate-y-0.5 transition flex flex-col justify-between">
+          <div>
+            <div style="background: linear-gradient(135deg, ${tpl.primary}, ${tpl.secondary})" class="h-28 p-3.5 text-white flex flex-col justify-between">
+              <div class="flex items-center justify-between text-[10px] font-bold">
+                <span class="bg-white/20 px-2 py-0.5 rounded-full">${escapeHTML(tpl.code)} / 500</span>
+                <span class="bg-black/20 px-2 py-0.5 rounded-full">${escapeHTML(tpl.tag)}</span>
+              </div>
+              <div class="text-xs font-extrabold truncate">${escapeHTML(tool.shortName)}</div>
+            </div>
+            <div class="p-3.5">
+              <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHTML(tpl.title)}</h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(tpl.ribbonLabel)}</p>
+            </div>
+          </div>
+          <div class="px-3.5 pb-3.5">
+            <button onclick="applyTemplateToTool('${escapeHTML(tool.id)}', ${tpl.index}, true)" class="w-full py-2 px-3 rounded-xl canva-gradient text-white text-xs font-bold hover:opacity-95 transition">
+              Use This Template
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeStockPage(delta) {
+      appState.stockPage += delta;
+      applyStockFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMiniTemplateList() {
+      const tool = getActiveTool();
+      const q = document.getElementById('mini-template-search')?.value || '';
+      const filtered = getFilteredTemplatesForTool(tool.id, q, 'all');
+      const perPage = 6;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (appState.miniStockPage > totalPages) appState.miniStockPage = 1;
+      if (appState.miniStockPage < 1) appState.miniStockPage = 1;
+
+      const start = (appState.miniStockPage - 1) * perPage;
+      const items = filtered.slice(start, start + perPage);
+
+      document.getElementById('mini-tpl-page-info').textContent = `Page ${appState.miniStockPage} / ${totalPages}`;
+      document.getElementById('mini-tpl-prev').disabled = appState.miniStockPage <= 1;
+      document.getElementById('mini-tpl-next').disabled = appState.miniStockPage >= totalPages;
+
+      document.getElementById('mini-template-list').innerHTML = items.map(tpl => `
+        <button type="button" onclick="applyTemplateToTool('${escapeHTML(tool.id)}', ${tpl.index}, false)" class="text-left rounded-xl border border-slate-200 hover:border-canvaPurple overflow-hidden bg-white transition">
+          <div style="background: linear-gradient(135deg, ${tpl.primary}, ${tpl.secondary})" class="h-12 p-2 text-white flex items-start justify-between text-[10px] font-bold">
+            <span>${escapeHTML(tpl.code)}</span>
+            <span class="truncate max-w-[70px]">${escapeHTML(tpl.tag.split(' ')[0])}</span>
+          </div>
+          <div class="p-2">
+            <div class="text-[11px] font-bold text-slate-800 truncate">${escapeHTML(tpl.title)}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function changeMiniTemplatePage(delta) {
+      appState.miniStockPage += delta;
+      renderMiniTemplateList();
+    }
+
+    /**
+     * ============================================================================
+     * AI CHAT ASSISTANT & CUSTOM TOOL BUILDER ("AI Chat to Build Tools")
+     * ============================================================================
+     */
+    function openAIChatDrawer(prefillText = '') {
+      const drawer = document.getElementById('ai-chat-drawer');
+      if (drawer) drawer.classList.remove('translate-x-full');
+      renderAIChatMessages();
+      if (prefillText) {
+        const inp = document.getElementById('ai-drawer-input');
+        if (inp) {
+          inp.value = prefillText;
+          inp.focus();
+        }
+      }
+    }
+
+    function closeAIChatDrawer() {
+      const drawer = document.getElementById('ai-chat-drawer');
+      if (drawer) drawer.classList.add('translate-x-full');
+    }
+
+    function sendQuickAICommand(text) {
+      processAIChatMessage(text);
+    }
+
+    function handleChatFormSubmit(event, source) {
+      event.preventDefault();
+      const inputId = source === 'full' ? 'ai-full-chat-input' : 'ai-drawer-input';
+      const inputEl = document.getElementById(inputId);
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = '';
+      processAIChatMessage(text);
+    }
+
+    function createCustomToolFromBuilderForm() {
+      const tool = getActiveTool();
+      const d = appState.dataByTool[tool.id] || tool.defaultData;
+      registerNewCustomTool(
+        d.toolTitle || 'Custom Studio Tool',
+        d.toolCategory || 'Custom AI Tool',
+        d.fieldsSpec || 'Name, Phone, Notes',
+        d.sampleNote || 'Created with Twelve Tools AI Builder'
+      );
+    }
+
+    function buildCustomToolFromPrompt(promptText) {
+      const cleaned = promptText
+        .replace(/^(create|build|make)\s+(a|an)?\s*(custom\s+)?(tool|app|generator)?\s*(for|with)?\s*/i, '')
+        .trim();
+      const splitParts = cleaned.split(/\s+with\s+/i);
+      const rawTitle = (splitParts[0] || 'Custom Workflow Tool').replace(/\s+(tool|maker|generator)$/i, '').trim();
+      const title = rawTitle ? `${rawTitle.charAt(0).toUpperCase()}${rawTitle.slice(1)} Maker` : 'Custom AI Tool';
+      const fieldsSpec = splitParts[1] ? splitParts[1].trim() : 'Customer Name, Phone Number, Item / Service, Amount, Status';
+
+      registerNewCustomTool(
+        title,
+        'AI Built Tool',
+        fieldsSpec,
+        `Generated from prompt: "${promptText}"`
+      );
+    }
+
+    function registerNewCustomTool(title, category, fieldsSpec, note) {
+      const id = `custom-${Date.now()}`;
+      const code = `C${appState.customTools.length + 1}`;
+      const newTool = {
+        id,
+        code,
+        group: 'custom',
+        isCustom: true,
+        categoryLabel: `AI Custom • ${category}`,
+        name: title,
+        shortName: title,
+        subtitle: note,
+        defaultData: {
+          title,
+          partyName: 'Tariqul Islam',
+          contactPhone: '+880 1712-345678',
+          primaryMetric: '৳1,200',
+          details: `Fields: ${fieldsSpec}\n${note}`,
+          statusNote: 'Active • Ready to use'
+        }
+      };
+
+      appState.customTools.push(newTool);
+      appState.dataByTool[id] = { ...newTool.defaultData };
+      appState.activeToolId = id;
+      appState.activeView = 'workspace';
+      appState.chatHistory.push(
+        { role: 'user', text: `Build custom tool: ${title}` },
+        { role: 'assistant', text: `Built and launched "${title}" (${code}) with 500 templates! It is now pinned in your sidebar under Custom AI Tools.` }
+      );
+      saveState();
+      renderAll();
+      renderCustomToolsList();
+      closeAIChatDrawer();
+      showToast(`Created custom tool "${title}"!`, 'success');
+    }
+
+    function deleteCustomTool(toolId) {
+      appState.customTools = appState.customTools.filter(t => t.id !== toolId);
+      delete appState.dataByTool[toolId];
+      if (appState.activeToolId === toolId) {
+        appState.activeToolId = BUILT_IN_TOOLS[0].id;
+      }
+      saveState();
+      renderAll();
+      renderCustomToolsList();
+      showToast('Removed custom tool.', 'info');
+    }
+
+    function processAIChatMessage(userText) {
+      appState.chatHistory.push({ role: 'user', text: userText });
+      const lower = userText.toLowerCase();
+
+      // Check if user wants to build a custom tool
+      if (lower.includes('build') || lower.includes('create a tool') || lower.includes('make a tool') || lower.includes('custom tool')) {
+        buildCustomToolFromPrompt(userText);
+        return;
+      }
+
+      // Check if user wants to switch or pick a template
+      if (lower.includes('template') || lower.includes('festive') || lower.includes('eid')) {
+        const tool = getActiveTool();
+        const nextIdx = ((appState.templateIndexByTool[tool.id] || 0) + 1) % 500;
+        appState.templateIndexByTool[tool.id] = nextIdx;
+        const tpl = getTemplateForTool(tool.id, nextIdx);
+        appState.style.paletteId = tpl.paletteId;
+        appState.chatHistory.push({
+          role: 'assistant',
+          text: `Applied Template ${tpl.code} (${tpl.title}) to ${tool.shortName} and updated the accent palette.`
+        });
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Otherwise auto-fill / polish current tool fields
+      const tool = getActiveTool();
+      const current = { ...(appState.dataByTool[tool.id] || tool.defaultData) };
+      if (tool.id === 'social-poster') {
+        current.headline = 'MEGA EID & WINTER SALE!';
+        current.offerBadge = 'UP TO 50% OFF';
+        current.subheadline = 'Handpicked styles & instant home delivery across Bangladesh.';
+      } else if (tool.id === 'caption-studio') {
+        current.hookLine = 'আপনার পছন্দের কালেকশন এখন হাতের নাগালে! ✨';
+        current.ctaLine = 'Order today via WhatsApp & get priority dispatch!';
+      } else if (tool.id === 'whatsapp-invoice') {
+        current.discount = '150';
+        current.paymentNote = 'bKash / Nagad / Cash on Delivery';
+      } else {
+        appState.dataByTool[tool.id] = { ...tool.defaultData };
+      }
+      if (tool.id === 'social-poster' || tool.id === 'caption-studio' || tool.id === 'whatsapp-invoice') {
+        appState.dataByTool[tool.id] = current;
+      }
+
+      appState.chatHistory.push({
+        role: 'assistant',
+        text: `Updated "${tool.shortName}" on the live canvas! Want me to build a brand-new custom tool? Just say "Build a tool for..."`
+      });
+      saveState();
+      renderAll();
+    }
+
+    function renderAIChatMessages() {
+      const html = appState.chatHistory.map(msg => {
+        const isUser = msg.role === 'user';
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${isUser ? 'canva-gradient text-white font-medium' : 'bg-white border border-slate-200/90 text-slate-800 shadow-2xs'}">
+              ${escapeHTML(msg.text)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const drawerBox = document.getElementById('ai-drawer-messages');
+      const fullBox = document.getElementById('ai-full-chat-messages');
+      if (drawerBox) {
+        drawerBox.innerHTML = html;
+        drawerBox.scrollTop = drawerBox.scrollHeight;
+      }
+      if (fullBox) {
+        fullBox.innerHTML = html;
+        fullBox.scrollTop = fullBox.scrollHeight;
+      }
+    }
+
+    function renderCustomToolsList() {
+      const countEl = document.getElementById('ai-studio-custom-count');
+      const listEl = document.getElementById('ai-custom-tools-cards');
+      if (!countEl || !listEl) return;
+
+      countEl.textContent = `${appState.customTools.length} ${appState.customTools.length === 1 ? 'tool' : 'tools'}`;
+      if (!appState.customTools.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 italic">No custom tools built yet. Send a prompt in AI Chat to create one!</p>`;
+        return;
+      }
+
+      listEl.innerHTML = appState.customTools.map(t => `
+        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate">${escapeHTML(t.code)} • ${escapeHTML(t.name)}</div>
+            <div class="text-[11px] text-slate-500 truncate">${escapeHTML(t.subtitle)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="selectTool('${escapeHTML(t.id)}', 'workspace')" class="px-2.5 py-1 rounded-lg canva-gradient text-white text-[11px] font-bold">Open</button>
+            <button onclick="deleteCustomTool('${escapeHTML(t.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-[11px] font-bold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * ============================================================================
+     * MASTER RENDER ORCHESTRATOR
+     * ============================================================================
+     */
+    function renderWorkspace() {
+      renderTopHeader();
+      renderToolForm();
+      renderUploadAndStylePanel();
+      renderCanvasPreview();
+      if (appState.activeStudioPanelTab === 'templates') {
+        renderMiniTemplateList();
+      }
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderTopHeader();
+      renderWorkspace();
+      renderAIChatMessages();
+      renderCustomToolsList();
+
+      document.getElementById('view-workspace').classList.toggle('hidden', appState.activeView !== 'workspace');
+      document.getElementById('view-templates').classList.toggle('hidden', appState.activeView !== 'templates');
+      document.getElementById('view-ai').classList.toggle('hidden', appState.activeView !== 'ai');
+
+      if (appState.activeView === 'templates') {
+        renderStockGallery();
+      }
+    }
+
+    // Initialize application on DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
